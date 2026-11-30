@@ -291,11 +291,12 @@ combat. **Battle UI References > Current Turn Text** is connected to the scene's
 It is optional for custom Canvases, and the generated prototype displays it in its header too.
 The existing remaining-turn counter has its own text reference and localization key.
 
-Both text objects share the existing header in two equal-width slots, preserving its 45-point
+With a turn limit, both text objects share the existing header in two equal-width slots, preserving its 45-point
 KiwiMaru font, white text, 50-unit text height and background. The added text does not receive
 raycasts. The two Japanese labels and their English counterparts fit the measured 450.57725-unit
 slots using the source font. The indicator reuses the existing `Battle.PhasePlayer` and
 `Battle.PhaseEnemy` CSV entries and their translations; it refreshes with language changes.
+With unlimited turns, the current-turn label spans the full header and is centered.
 
 On Battle Scene Controller, the action sequence is:
 
@@ -363,6 +364,47 @@ Verification: runtime/Editor compilation and 138 headless controller/motion/timi
 completion timing, scale restoration, blocked and lethal attacks, exclusions and zero-delay turns.
 Scene contents and saved action delays were preserved. Unity MCP is unavailable, so live Play Mode
 playback remains unverified.
+
+## VS battle intro
+
+**Battle UI References > Battle VS Image** is connected to the existing `BattleVS` Image.
+Its scene position, size, sprite and hierarchy are preserved. On **Battle Scene Controller >
+Battle intro**, the confirmed Inspector settings are:
+
+| Field | Default |
+| --- | --- |
+| Play Battle Intro | Enabled |
+| Intro Slide Duration | 0.6 seconds |
+| Intro Hold Duration | 0.2 seconds |
+| Intro VS Fade Duration | 0.4 seconds |
+| Intro VS Scale Multiplier | 2.5 (250% of the authored scale at the end of the fade) |
+| Intro Background Dim | 0.2 (20% less background RGB brightness) |
+
+The heroine slides from outside the Canvas's left edge and the enemy from the right, easing to
+their authored positions together. The start positions use Canvas bounds and portrait corners,
+so scaled or flipped portraits are fully offscreen before entering. Only the background Image
+is dimmed; character/UI colors and background alpha are preserved. After the 0.2-second hold,
+VS eases from its authored scale to 250% while fading out over 0.4 seconds. The background returns
+to its original color during the fade. Total animation time is 1.2 seconds, using unscaled time. An existing scene-entry
+fade is allowed to finish before this animation's timer starts.
+
+The action popup stays hidden and skill buttons/direct attack calls are locked throughout.
+The current actor indicator appears when the intro finishes. Combat stats and turn counts do
+not change during presentation. VS then hides, its original preview color/scale and both portrait
+positions are restored, and the action popup opens.
+
+The user confirmed **replay on every tutorial retry**. Retry restores the original battle state,
+then plays this intro again before input returns. Disabling/interruption cancels the sequence,
+restores positions/colors/scales and hides VS; re-enabling the controller releases input normally.
+Leaving Battle VS Image empty or disabling Play Battle Intro skips presentation, preserving custom
+Canvases and the prototype UI. There are no new scene objects or artwork assets.
+
+Verification: runtime/Editor and non-Editor source compilation pass. **45 headless intro checks**
+cover timeline, scale/fade, input locking, replay, cancellation, optional references and offscreen
+geometry across Canvas widths/scales and flipped portraits; **22 victory-continuation checks** and
+**15 combat cases** also pass (82 total). Exact scene comparison permits only the VS reference and
+confirmed Inspector settings. Live Play Mode appearance remains unverified because Unity MCP tools
+are unavailable. Snapshots/checks: ignored `Library/BattleIntroVerification`.
 
 ## Ability graphic and spell animation
 

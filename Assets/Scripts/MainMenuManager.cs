@@ -1,5 +1,7 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using Assets.SimpleLocalization.Scripts;
 using DG.Tweening;
@@ -22,10 +24,13 @@ public class MainMenuManager : MonoBehaviour
     [SerializeField] TMPro.TMP_Text todayDate;
     [SerializeField] TMPro.TMP_Text endTodayBtnText;
     [SerializeField, Min(0.01f)] float dayChangeFadeDuration = 0.5f;
-    
+
 
     private Coroutine dayChangeRoutine;
     private Tween dayChangeTween;
+    private readonly List<Graphic> hiddenUIGraphics = new List<Graphic>();
+    private Coroutine uiRestoreRoutine;
+    public bool IsUIHidden => uiRestoreRoutine != null;
 
     void OnEnable()
     {
@@ -36,6 +41,7 @@ public class MainMenuManager : MonoBehaviour
         PlayerProfile.EnergyChanged += UpdateUI;
         PlayerProfile.TokaBodyChanged += UpdateTokaBody;
         UpdateUI();
+        UpdateEndTodayLabel();
         UpdateTokaBody();
     }
 
@@ -48,6 +54,7 @@ public class MainMenuManager : MonoBehaviour
         PlayerProfile.EnergyChanged -= UpdateUI;
         PlayerProfile.TokaBodyChanged -= UpdateTokaBody;
         StopDayChange();
+        ShowUI();
     }
 
     void UpdateTokaBody()
@@ -106,18 +113,23 @@ public class MainMenuManager : MonoBehaviour
         StopDayChange();
         if (incraseDayCnt) PlayerProfile.CurrentDate++;
         todayDate.text = "DAY " + PlayerProfile.CurrentDate;
-        endTodayBtnText.text = LocalizationManager.Localize("Home.EndToday", PlayerProfile.CurrentDate);
         dayChange.gameObject.SetActive(true);
         dayChange.blocksRaycasts = true;
         dayChange.interactable = true;
         dayChangeRoutine = StartCoroutine(ShowDayChange());
     }
 
+    private void UpdateEndTodayLabel()
+    {
+        if (endTodayBtnText != null)
+            endTodayBtnText.text = LocalizationManager.Localize("Home.EndToday", PlayerProfile.CurrentDate);
+    }
+
     private void LateUpdate()
     {
         // Check each frame as Energy can reach zero later than the Going Out tutorial.
         // Wait for existing playback/overlays so the last education CG is never interrupted.
-        if (endDayTutorial == null || !endDayTutorial.CanStart
+        if (uiRestoreRoutine != null || endDayTutorial == null || !endDayTutorial.CanStart
             || DialogueFlow.IsRunning || SceneTransitionManager.IsTransitioning || dayChangeRoutine != null
             || (tutorial != null && tutorial.IsRunning)
             || (goingOutTutorial != null && goingOutTutorial.IsRunning)
@@ -136,6 +148,8 @@ public class MainMenuManager : MonoBehaviour
         dayChangeTween = dayChange.DOFade(1f, duration).SetUpdate(true);
         yield return dayChangeTween.WaitForCompletion();
         dayChangeTween = null;
+        // Refresh the button only once the opaque overlay covers it.
+        UpdateEndTodayLabel();
 
         // Do not dismiss with the mouse press that opened the overlay.
         yield return null;
@@ -190,5 +204,68 @@ public class MainMenuManager : MonoBehaviour
             dayChange.blocksRaycasts = false;
             dayChange.interactable = false;
         }
+    }
+
+    public void HideUI()
+    {
+        if (!isActiveAndEnabled || uiRestoreRoutine != null || background == null)
+            return;
+
+        Transform backgroundRoot = background.transform;
+        Transform canvasRoot = backgroundRoot.parent;
+        if (canvasRoot == null)
+            return;
+
+        // Toggle graphics so panels keep their state and the artwork keeps animating.
+        foreach (Transform child in canvasRoot)
+        {
+            if (child == backgroundRoot)
+                continue;
+
+            foreach (Graphic graphic in child.GetComponentsInChildren<Graphic>())
+            {
+                if (!graphic.enabled)
+                    continue;
+
+                hiddenUIGraphics.Add(graphic);
+                graphic.enabled = false;
+            }
+        }
+
+        EventSystem eventSystem = EventSystem.current;
+        if (eventSystem != null)
+            eventSystem.SetSelectedGameObject(null);
+
+        uiRestoreRoutine = StartCoroutine(WaitForRestoreClick());
+
+        IEnumerator WaitForRestoreClick()
+        {
+            // The click that hid the UI must not restore it.
+            yield return null;
+            while (!Input.GetMouseButtonDown(0) && !Input.GetMouseButtonDown(1) && !Input.GetMouseButtonDown(2))
+                yield return null;
+
+            while (Input.GetMouseButton(0) || Input.GetMouseButton(1) || Input.GetMouseButton(2))
+                yield return null;
+
+            uiRestoreRoutine = null;
+            ShowUI();
+        }
+    }
+
+    public void ShowUI()
+    {
+        if (uiRestoreRoutine != null)
+        {
+            StopCoroutine(uiRestoreRoutine);
+            uiRestoreRoutine = null;
+        }
+
+        foreach (Graphic graphic in hiddenUIGraphics)
+        {
+            if (graphic != null)
+                graphic.enabled = true;
+        }
+        hiddenUIGraphics.Clear();
     }
 }

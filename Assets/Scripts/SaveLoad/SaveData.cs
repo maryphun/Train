@@ -27,6 +27,11 @@ public sealed class PlayerProfileSaveData
     public int ResearchPoint;
     public int BattlePoint;
     public int Energy;
+    public int MonstrificationProgress;
+    public int Mental;
+    public int Physical;
+    public int Sexual;
+    public int Technical;
     public string TokaBodySpriteName;
     [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
     public List<int> TokaAvailableBody = PlayerProfile.CreateDefaultAvailableBodies();

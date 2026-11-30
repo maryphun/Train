@@ -17,6 +17,7 @@ public static partial class PlayerProfile
     public static event System.Action DateChanged;
     public static event System.Action ClockChanged;
     public static event System.Action TokaBodyChanged;
+    public static event System.Action<string, long> CharacterStatChanged;
 
     // Data that need to be saved
     static int currentDate;
@@ -26,6 +27,11 @@ public static partial class PlayerProfile
     static int researchPoint;
     static int battlePoint;
     static int energy;
+    static int monstrificationProgress;
+    static int mental;
+    static int physical;
+    static int sexual;
+    static int technical;
     static Sprite tokaCurrentBody;
     static List<int> tokaAvailableBody = new List<int>();
     static List<EducateOptionData> availableEducationOption = new List<EducateOptionData>();
@@ -139,6 +145,46 @@ public static partial class PlayerProfile
         }
     }
 
+    public static int MonstrificationProgress
+    {
+        get => monstrificationProgress;
+        set => SetCharacterStat(ref monstrificationProgress, value, "Common.MonstrificationProgress");
+    }
+
+    public static int Mental
+    {
+        get => mental;
+        set => SetCharacterStat(ref mental, value, "Common.Mental");
+    }
+
+    public static int Physical
+    {
+        get => physical;
+        set => SetCharacterStat(ref physical, value, "Common.Physical");
+    }
+
+    public static int Sexual
+    {
+        get => sexual;
+        set => SetCharacterStat(ref sexual, value, "Common.Sexual");
+    }
+
+    public static int Technical
+    {
+        get => technical;
+        set => SetCharacterStat(ref technical, value, "Common.Technical");
+    }
+
+    private static void SetCharacterStat(ref int stat, int value, string labelId)
+    {
+        long delta = (long)value - stat;
+        if (delta == 0)
+            return;
+
+        stat = value;
+        CharacterStatChanged?.Invoke(labelId, delta);
+    }
+
     static public Sprite TokaCurrentBody
     {
         get
@@ -173,6 +219,11 @@ public static partial class PlayerProfile
         System.Array.Fill(techUnlockStatus, false); // set all tech unlock status into false
         money = 10000;
         researchPoint = 0;
+        monstrificationProgress = 0;
+        mental = 0;
+        physical = 0;
+        sexual = 0;
+        technical = 0;
         BattlePoint = 0;
         Energy = 4;
         AvailableBattlerData.Clear();

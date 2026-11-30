@@ -1,0 +1,70 @@
+{
+  "skeleton": {
+    "spine": "4.2.00",
+    "x": -975,
+    "y": -1300,
+    "width": 1950,
+    "height": 2600,
+    "images": "./images/"
+  },
+  "bones": [
+    { "name": "root" },
+    { "name": "breath", "parent": "root", "y": 100 }
+  ],
+  "slots": [
+    { "name": "body", "bone": "breath", "attachment": "body" },
+    { "name": "expression", "bone": "breath" }
+  ],
+  "skins": [
+    {
+      "name": "default",
+      "attachments": {
+        "body": {
+          "body": { "y": -100, "width": 1950, "height": 2600 }
+        },
+        "expression": {
+          "blink": { "x": 25, "y": 787.5, "width": 268, "height": 153 },
+          "smile": { "x": 25, "y": 766, "width": 268, "height": 196 }
+        }
+      }
+    }
+  ],
+  "animations": {
+    "idle": {
+      "bones": {
+        "breath": {
+          "scale": [
+            { "x": 1, "y": 1 },
+            { "time": 0.5, "x": 1.0006, "y": 1.0018 },
+            { "time": 1, "x": 1.0022, "y": 1.006 },
+            { "time": 1.5, "x": 1.0038, "y": 1.0102 },
+            { "time": 2, "x": 1.0044, "y": 1.012 },
+            { "time": 2.5, "x": 1.0038, "y": 1.0102 },
+            { "time": 3, "x": 1.0022, "y": 1.006 },
+            { "time": 3.5, "x": 1.0006, "y": 1.0018 },
+            { "time": 4, "x": 1, "y": 1 }
+          ]
+        }
+      },
+      "slots": {
+        "expression": {
+          "attachment": [
+            { "name": null },
+            { "time": 2.64, "name": "blink" },
+            { "time": 2.76, "name": null }
+          ]
+        }
+      }
+    },
+    "smile": {
+      "slots": {
+        "expression": {
+          "attachment": [
+            { "name": "smile" },
+            { "time": 1, "name": null }
+          ]
+        }
+      }
+    }
+  }
+}

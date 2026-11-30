@@ -1,0 +1,12 @@
+MomokaMainMenu.png
+size: 1954, 2804
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+pma: false
+body
+bounds: 2, 2, 1950, 2600
+blink
+bounds: 2, 2606, 268, 153
+smile
+bounds: 274, 2606, 268, 196

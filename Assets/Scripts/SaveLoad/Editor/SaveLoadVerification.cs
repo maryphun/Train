@@ -40,7 +40,7 @@ public static class SaveLoadVerification
             original = PlayerProfile.CaptureSaveData();
             SaveLoad.SaveDirectory = testDirectory;
             Verify();
-            string result = "PASS: round-trip, slot isolation, metadata, backups, edited JSON, missing-field defaults, "
+            string result = "PASS: round-trip, character stats, slot isolation, metadata, backups, edited JSON, missing-field defaults, "
                 + "copy isolation, available bodies, education options, tutorial compatibility, new-game reset, invalid slot, missing file, malformed JSON, future schema, "
                 + "missing body sprite, and failed-write preservation. " + DateTime.UtcNow.ToString("O");
             File.WriteAllText(ResultPath, result);
@@ -83,6 +83,11 @@ public static class SaveLoadVerification
         profile.IsTutorialTriggered[(int)Tutorials.MainMenu] = true;
         profile.AvailableBattlerData.Add(new AvailableBattlerRecord { BattlerID = "テスト怪人", BattlerCurrentLevel = 4 });
         PlayerProfile.ApplySaveData(profile);
+        PlayerProfile.MonstrificationProgress = 11;
+        PlayerProfile.Mental = 22;
+        PlayerProfile.Physical = 33;
+        PlayerProfile.Sexual = 44;
+        PlayerProfile.Technical = 55;
         string expectedProfile = Snapshot();
 
         // Neither capture nor apply may share mutable collections with the running profile.
@@ -103,6 +108,9 @@ public static class SaveLoadVerification
         Check(saved.GameVersion == Application.version, "Game version was not recorded.");
         Check(saved.SchemaVersion == SaveData.CurrentSchemaVersion, "Schema version was not recorded.");
         Check(saved.PlayerProfile.Energy == 3, "Energy was not saved.");
+        Check(saved.PlayerProfile.MonstrificationProgress == 11 && saved.PlayerProfile.Mental == 22
+            && saved.PlayerProfile.Physical == 33 && saved.PlayerProfile.Sexual == 44
+            && saved.PlayerProfile.Technical == 55, "Character stats were not saved to their respective fields.");
         Check(saved.PlayerProfile.IsTutorialTriggered[(int)Tutorials.MainMenu], "Tutorial flags were not saved.");
         Check(saved.PlayerProfile.TokaAvailableBody.Count == 2
             && saved.PlayerProfile.TokaAvailableBody[0] == 3 && saved.PlayerProfile.TokaAvailableBody[1] == 0,
@@ -117,12 +125,14 @@ public static class SaveLoadVerification
         try
         {
             PlayerProfile.Initialization();
+            CheckCharacterStats(0, 0, 0, 0, 0, "New game retained character stats.");
             Check(PlayerProfile.BattlePoint == 0 && PlayerProfile.Energy == 4 && energyNotifications == 1,
                 "New game retained battle points or Energy, or did not notify Energy subscribers.");
             Check(Array.TrueForAll(PlayerProfile.CaptureSaveData().IsTutorialTriggered, flag => !flag),
                 "New game retained tutorial flags.");
             CheckAvailableBodies(new System.Collections.Generic.List<int> { 0, 2, 3 }, "New-game body defaults were not restored.");
             Check(SaveLoad.Load(0), SaveLoad.LastError);
+            CheckCharacterStats(11, 22, 33, 44, 55, "Character stats did not round-trip.");
             Check(Snapshot() == expectedProfile && energyNotifications == 2,
                 "Profile did not round-trip or loading did not notify Energy subscribers.");
         }
@@ -149,15 +159,17 @@ public static class SaveLoadVerification
         edited["PlayerProfile"]["Money"] = -123;
         edited["PlayerProfile"]["ResearchPoint"] = 1000000;
         edited["PlayerProfile"]["Energy"] = -5;
+        edited["PlayerProfile"]["Technical"] = 123;
         File.WriteAllText(slot, edited.ToString());
         Check(SaveLoad.Load(0) && PlayerProfile.Money == -123 && PlayerProfile.ResearchPoint == 1000000
-            && PlayerProfile.Energy == -5,
+            && PlayerProfile.Energy == -5 && PlayerProfile.Technical == 123,
             "Hand-edited values were rejected or clamped.");
 
         // Simulates an older save missing fields added later.
         File.WriteAllText(slot, "{\"SchemaVersion\":1,\"PlayerProfile\":{\"Money\":42,\"TechUnlockStatus\":[true]}}");
         Check(SaveLoad.Load(0), SaveLoad.LastError);
         PlayerProfileSaveData defaults = PlayerProfile.CaptureSaveData();
+        CheckCharacterStats(0, 0, 0, 0, 0, "Older saves did not default missing character stats to zero.");
         Check(defaults.Money == 42 && defaults.BattlePoint == 0 && defaults.ResearchPoint == 0
             && defaults.Energy == 0
             && defaults.IsTutorialTriggered.Length == (int)Tutorials.maxCount
@@ -324,6 +336,12 @@ public static class SaveLoadVerification
     }
 
     private static string Snapshot() => JsonConvert.SerializeObject(PlayerProfile.CaptureSaveData());
+
+    private static void CheckCharacterStats(int monstrificationProgress, int mental, int physical, int sexual, int technical, string message)
+    {
+        Check(PlayerProfile.MonstrificationProgress == monstrificationProgress && PlayerProfile.Mental == mental
+            && PlayerProfile.Physical == physical && PlayerProfile.Sexual == sexual && PlayerProfile.Technical == technical, message);
+    }
 
     private static void CheckAvailableBodies(System.Collections.Generic.List<int> expected, string message)
     {

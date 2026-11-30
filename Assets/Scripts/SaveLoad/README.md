@@ -99,6 +99,11 @@ research points, battle points, Energy, unlocked battler IDs/levels, and current
 Older save files without Energy load it as `0`; no schema migration is required.
 Snapshots copy arrays/lists/records so changing a snapshot does not mutate the active profile.
 
+Character stats are editable integer properties on `PlayerProfile` and appear under the same names
+in the save file's `PlayerProfile` object: `MonstrificationProgress`, `Mental`, `Physical`, `Sexual`,
+and `Technical`. For example, `PlayerProfile.Mental += 5;` increases the live value. New games
+and missing fields in older saves start at `0`. The save system preserves edited integer values.
+
 Body sprites are resolved by name through `Resources/TokaBodyList` (default sprite and `spriteList`).
 Keep those names unique and stable. Register any selectable body sprite there before saving it.
 A missing body name uses the default sprite; an unknown nonempty name fails loading with a useful error.

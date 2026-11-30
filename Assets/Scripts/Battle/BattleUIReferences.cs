@@ -12,6 +12,9 @@ namespace Train.Battle
         [Header("Background (required; stretch this Image across the Canvas)")]
         public Image backgroundImage;
 
+        [Header("Battle intro (optional)")]
+        public Image battleVSImage;
+
         [Header("Characters (optional)")]
         public Image heroineImage;
         public Image monsterImage;

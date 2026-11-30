@@ -68,6 +68,12 @@ public sealed class PlayerProfileDebugger : MonoBehaviour
     public bool SetCurrentDate(int value) => Execute(() => PlayerProfile.CurrentDate = value, "Current date updated.");
     public bool SetCurrentTime(Clock value) => Execute(() => PlayerProfile.CurrentClock = value, "Current time updated.");
 
+    public bool SetMonstrificationProgress(int value) => Execute(() => PlayerProfile.MonstrificationProgress = value, "Monstrification progress updated.");
+    public bool SetMental(int value) => Execute(() => PlayerProfile.Mental = value, "Mental updated.");
+    public bool SetPhysical(int value) => Execute(() => PlayerProfile.Physical = value, "Physical updated.");
+    public bool SetSexual(int value) => Execute(() => PlayerProfile.Sexual = value, "Sexual updated.");
+    public bool SetTechnical(int value) => Execute(() => PlayerProfile.Technical = value, "Technical updated.");
+
     public bool AddOrUpdateBattler(BattlerData data, int level)
     {
         return Execute(() =>

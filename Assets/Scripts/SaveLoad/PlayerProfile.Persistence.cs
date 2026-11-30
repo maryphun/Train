@@ -23,6 +23,11 @@ public static partial class PlayerProfile
             ResearchPoint = researchPoint,
             BattlePoint = battlePoint,
             Energy = energy,
+            MonstrificationProgress = MonstrificationProgress,
+            Mental = Mental,
+            Physical = Physical,
+            Sexual = Sexual,
+            Technical = Technical,
             TokaBodySpriteName = bodyName,
             TokaAvailableBody = new List<int>(tokaAvailableBody),
             AvailableEducationOption = CaptureEducationOptionNames(),
@@ -53,6 +58,13 @@ public static partial class PlayerProfile
         List<EducateOptionData> educationOptions = ResolveEducationOptions(data.AvailableEducationOption);
 
         // No gameplay limits are applied: edited resources and levels are preserved.
+        // Restoring a snapshot does not generate live stat change notices.
+        monstrificationProgress = data.MonstrificationProgress;
+        mental = data.Mental;
+        physical = data.Physical;
+        sexual = data.Sexual;
+        technical = data.Technical;
+
         // Use the public setters so UI subscribers see values restored from a save.
         CurrentDate = data.CurrentDate;
         CurrentClock = data.CurrentClock;

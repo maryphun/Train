@@ -22,6 +22,16 @@ namespace Train.Battle
 #endif
         [SerializeField] private BattleUIReferences sceneUI;
 
+        [Header("Battle intro")]
+        [SerializeField] private bool playBattleIntro = true;
+        [Min(0)] [SerializeField] private float introSlideDuration = 0.6f;
+        [Min(0)] [SerializeField] private float introHoldDuration = 0.2f;
+        [Min(0)] [SerializeField] private float introVSFadeDuration = 0.4f;
+        [Tooltip("Final VS scale during its fade, relative to the authored scale.")]
+        [Min(1)] [SerializeField] private float introVSScaleMultiplier = 2.5f;
+        [Tooltip("Background-only dimming during the intro. Zero keeps its normal brightness.")]
+        [Range(0f, 1f)] [SerializeField] private float introBackgroundDim = 0.2f;
+
         [Header("Action presentation")]
         [Tooltip("Wait after the heroine's animation and effects, before the monster responds. Runs alongside damage feedback.")]
         [Min(0)] [SerializeField] private float heroineActionDelay;
@@ -52,11 +62,22 @@ namespace Train.Battle
         [Min(0)] [SerializeField] private float attackScaleReturnDuration = 0.1f;
 
         public BattleTurnReport CurrentTurnReport { get; private set; }
+        public bool IsIntroPlaying => introPlaying;
 
         private BattleSession session;
         private BattleSetup initialSetup;
         private TMP_FontAsset font;
         private Image backgroundImage;
+        private Image battleVSImage;
+        private bool introPlaying;
+        private bool introPrepared;
+        private Coroutine battleIntroRoutine;
+        private Sequence battleIntroTween;
+        private Vector2 introHeroinePosition;
+        private Vector2 introMonsterPosition;
+        private Vector3 introVSScale;
+        private Color introVSColor;
+        private Color introBackgroundColor;
         private Image heroineImage;
         private Image monsterImage;
         private RectTransform energyFill;
@@ -118,7 +139,9 @@ namespace Train.Battle
                     BindSceneInterface();
                 else
                     BuildInterface();
+                CenterUnlimitedTurnLabel();
                 ApplyBackground();
+                PrepareBattleIntro();
                 RefreshInterface($"{session.Setup.heroine.displayName}の行動を選んでください。\n行動後、怪人が自動で反撃します。");
             }
             catch (Exception exception)
@@ -139,11 +162,128 @@ namespace Train.Battle
 #endif
         }
 
+        private void Start()
+        {
+            StartBattleIntro();
+        }
+
+        private void PrepareBattleIntro()
+        {
+            CancelBattleIntro();
+            if (!playBattleIntro || battleVSImage == null) return;
+
+            introPlaying = true;
+            introPrepared = true;
+            introVSScale = battleVSImage.rectTransform.localScale;
+            introVSColor = battleVSImage.color;
+            introBackgroundColor = backgroundImage.color;
+            introHeroinePosition = heroineImage != null ? heroineImage.rectTransform.anchoredPosition : Vector2.zero;
+            introMonsterPosition = monsterImage != null ? monsterImage.rectTransform.anchoredPosition : Vector2.zero;
+            Canvas.ForceUpdateCanvases();
+            if (heroineImage != null && heroineImage.isActiveAndEnabled)
+                heroineImage.rectTransform.anchoredPosition = GetIntroStartPosition(heroineImage, true);
+            if (monsterImage != null && monsterImage.isActiveAndEnabled)
+                monsterImage.rectTransform.anchoredPosition = GetIntroStartPosition(monsterImage, false);
+            Color dimmed = introBackgroundColor;
+            float brightness = 1f - introBackgroundDim;
+            dimmed.r *= brightness;
+            dimmed.g *= brightness;
+            dimmed.b *= brightness;
+            backgroundImage.color = dimmed;
+            battleVSImage.raycastTarget = false;
+            battleVSImage.gameObject.SetActive(true);
+        }
+
+        private static Vector2 GetIntroStartPosition(Image image, bool fromLeft)
+        {
+            RectTransform portrait = image.rectTransform;
+            Canvas canvas = image.canvas;
+            RectTransform stage = canvas != null ? (RectTransform)canvas.rootCanvas.transform : portrait.parent as RectTransform;
+            if (stage == null || portrait.parent == null) return portrait.anchoredPosition;
+            var corners = new Vector3[4];
+            portrait.GetWorldCorners(corners);
+            float min = float.PositiveInfinity;
+            float max = float.NegativeInfinity;
+            foreach (Vector3 corner in corners)
+            {
+                float x = stage.InverseTransformPoint(corner).x;
+                min = Mathf.Min(min, x);
+                max = Mathf.Max(max, x);
+            }
+            float offset = fromLeft ? stage.rect.xMin - max : stage.rect.xMax - min;
+            Vector3 movement = portrait.parent.InverseTransformVector(stage.TransformVector(new Vector3(offset, 0f, 0f)));
+            return portrait.anchoredPosition + new Vector2(movement.x, movement.y);
+        }
+
+        private void StartBattleIntro()
+        {
+            if (introPlaying && battleIntroRoutine == null)
+                battleIntroRoutine = StartCoroutine(PlayBattleIntro());
+        }
+
+        private IEnumerator PlayBattleIntro()
+        {
+            try
+            {
+                while (introPlaying && SceneTransitionManager.IsTransitioning) yield return null;
+                if (!introPlaying) yield break;
+                Sequence sequence = battleIntroTween = DOTween.Sequence().SetUpdate(true);
+                sequence.AppendInterval(introSlideDuration);
+                if (heroineImage != null && heroineImage.isActiveAndEnabled)
+                    sequence.Join(heroineImage.rectTransform.DOAnchorPos(introHeroinePosition, introSlideDuration)
+                        .SetEase(Ease.OutCubic));
+                if (monsterImage != null && monsterImage.isActiveAndEnabled)
+                    sequence.Join(monsterImage.rectTransform.DOAnchorPos(introMonsterPosition, introSlideDuration)
+                        .SetEase(Ease.OutCubic));
+                sequence.AppendInterval(introHoldDuration);
+                sequence.Append(battleVSImage.DOFade(0f, introVSFadeDuration).SetEase(Ease.InOutSine));
+                sequence.Join(battleVSImage.rectTransform.DOScale(introVSScale * introVSScaleMultiplier,
+                    introVSFadeDuration).SetEase(Ease.InOutSine));
+                sequence.Join(backgroundImage.DOColor(introBackgroundColor, introVSFadeDuration).SetEase(Ease.InOutSine));
+                while (sequence.IsActive() && sequence.IsPlaying()) yield return null;
+            }
+            finally
+            {
+                battleIntroRoutine = null;
+                RestoreBattleIntro();
+                if (isActiveAndEnabled && session != null && skillButtons != null)
+                    RefreshInterface(logText != null ? logText.text : "");
+            }
+        }
+
+        private void RestoreBattleIntro()
+        {
+            if (battleIntroTween != null) battleIntroTween.Kill();
+            battleIntroTween = null;
+            if (introPrepared)
+            {
+                if (heroineImage != null) heroineImage.rectTransform.anchoredPosition = introHeroinePosition;
+                if (monsterImage != null) monsterImage.rectTransform.anchoredPosition = introMonsterPosition;
+                if (backgroundImage != null) backgroundImage.color = introBackgroundColor;
+                if (battleVSImage != null)
+                {
+                    battleVSImage.rectTransform.localScale = introVSScale;
+                    battleVSImage.color = introVSColor;
+                }
+            }
+            if (battleVSImage != null) battleVSImage.gameObject.SetActive(false);
+            introPlaying = false;
+            introPrepared = false;
+        }
+
+        private void CancelBattleIntro()
+        {
+            if (battleIntroRoutine != null) StopCoroutine(battleIntroRoutine);
+            battleIntroRoutine = null;
+            RestoreBattleIntro();
+        }
+
         private void BindSceneInterface()
         {
             sceneUI.ValidateReferences();
             EnsureEventSystem();
             backgroundImage = sceneUI.backgroundImage;
+            battleVSImage = sceneUI.battleVSImage;
             heroineImage = sceneUI.heroineImage;
             monsterImage = sceneUI.monsterImage;
             sceneEnergyFill = sceneUI.energyFill;
@@ -309,7 +449,7 @@ namespace Train.Battle
 
         private void UseSkill(int index)
         {
-            if (resolvingTurn || !session.CanUseHeroineSkill(index)) return;
+            if (introPlaying || resolvingTurn || !session.CanUseHeroineSkill(index)) return;
             BattleTurnReport report = session.BeginHeroineSkill(index);
             CurrentTurnReport = report;
             resolvingTurn = true;
@@ -510,7 +650,7 @@ namespace Train.Battle
             SetText(monsterIntentText, session.NextMonsterSkill != null
                 ? "次の行動: " + session.NextMonsterSkill.displayName : "");
             for (int i = 0; i < skillButtons.Length; i++)
-                skillButtons[i].interactable = !resolvingTurn && session.CanUseHeroineSkill(i);
+                skillButtons[i].interactable = !introPlaying && !resolvingTurn && session.CanUseHeroineSkill(i);
             SetText(damageText, $"攻撃ダメージ   {session.PhysicalDamage}\n" +
                               $"快楽ダメージ   {session.PleasureDamage}\n" +
                               $"混乱ダメージ   {session.ConfusionDamage}");
@@ -521,7 +661,7 @@ namespace Train.Battle
             }
             SetText(logText, message);
             if (actionPopup != null)
-                SetPopupVisible(actionPopup, !resolvingTurn && session.Outcome == BattleOutcome.InProgress);
+                SetPopupVisible(actionPopup, !introPlaying && !resolvingTurn && session.Outcome == BattleOutcome.InProgress);
 
             var projection = new StringBuilder();
             foreach (BattleStatusChange change in session.PreviewStatusChanges(BattleOutcome.HeroineVictory))
@@ -596,6 +736,8 @@ namespace Train.Battle
             LocalizationManager.OnLocalizationChanged += UpdateTurnText;
             UpdateTurnText();
             if (session != null && !gaugesInitialized) RefreshGauges();
+            if (!introPlaying && session != null && skillButtons != null)
+                RefreshInterface(logText != null ? logText.text : "");
         }
 
         private void OnDisable()
@@ -604,6 +746,19 @@ namespace Train.Battle
             CancelGaugeAnimations();
             CancelDamageFeedback();
             CancelAttackerFeedback();
+            CancelBattleIntro();
+        }
+
+        private void CenterUnlimitedTurnLabel()
+        {
+            if (session.HasTurnLimit || currentTurnText == null) return;
+
+            RectTransform label = currentTurnText.rectTransform;
+            label.anchorMin = new Vector2(0f, label.anchorMin.y);
+            label.anchorMax = new Vector2(1f, label.anchorMax.y);
+            label.offsetMin = new Vector2(0f, label.offsetMin.y);
+            label.offsetMax = new Vector2(0f, label.offsetMax.y);
+            currentTurnText.horizontalAlignment = HorizontalAlignmentOptions.Center;
         }
 
         private void UpdateTurnText()
@@ -616,7 +771,7 @@ namespace Train.Battle
             }
             if (session != null && currentTurnText != null)
             {
-                bool visible = session.Outcome == BattleOutcome.InProgress;
+                bool visible = !introPlaying && session.Outcome == BattleOutcome.InProgress;
                 currentTurnText.gameObject.SetActive(visible);
                 if (visible)
                     currentTurnText.text = LocalizationManager.Localize(
@@ -684,7 +839,9 @@ namespace Train.Battle
             SetTutorialRetryButton(false);
             SetText(resultTitle, "");
             SetText(resultStatusText, "");
+            PrepareBattleIntro();
             RefreshInterface($"{session.Setup.heroine.displayName}の行動を選んでください。\n行動後、怪人が自動で反撃します。");
+            StartBattleIntro();
         }
 
         private void SetTutorialRetryButton(bool retry)

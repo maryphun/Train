@@ -53,7 +53,7 @@ title: Prologue
 街中にけたたましくサイレンが鳴り響く
 <<dialogue_stage "eyJjb21tYW5kcyI6W3sia2luZCI6ImNoYXIiLCJhcmdzIjpbInNob3ciLCLmsrvlronntq3mjIHpg6jpmorpmorlk6EiLCJDaF9Qb2xpY2UiLCIwLjgzIiwiMC41IiwiZmFsc2UiLCJrZWVwIiwiMS4yMSIsImluc3RhbnQiXX0seyJraW5kIjoiY2hhciIsImFyZ3MiOlsic2hvdyIsIuayu+Wuiee2reaMgemDqOmaiumaiuWToSIsIkNoX1BvbGljZSIsIjAuNSIsIjAuNSIsImZhbHNlIl19LHsia2luZCI6ImNoYXIiLCJhcmdzIjpbInNob3ciLCLmsrvlronntq3mjIHpg6jpmorpmorlk6EiLCJDaF9Qb2xpY2UiLCIwLjUiLCIwLjUiLCJmYWxzZSJdfV19">>
 治安維持部隊隊員: 「中央地区にヴェノマータの戦闘員が襲撃中！至急応援を要請する！」
-<<dialogue_stage "eyJjb21tYW5kcyI6W3sia2luZCI6ImNoYXIiLCJhcmdzIjpbInNob3ciLCLmiKbpl5jlk6EiLCJDaF9Bcm15X01hbGUiLCIwLjEyIiwiMC41IiwidHJ1ZSIsImtlZXAiLCIxLjIxIiwiaW5zdGFudCJdfSx7ImtpbmQiOiJjaGFyIiwiYXJncyI6WyJtb3ZlIiwi5rK75a6J57at5oyB6YOo6ZqK6ZqK5ZOhIiwiMC45MSIsImluc3RhbnQiXX0seyJraW5kIjoiY2hhciIsImFyZ3MiOlsic2hvdyIsIuayu+Wuiee2reaMgemDqOmaiumaiuWToe+8kyIsIkNoX1BvbGljZV8zIiwiMS4xNCIsIjAuNSIsImZhbHNlIiwia2VlcCIsIjEuMjEiLCJpbnN0YW50Il19LHsia2luZCI6ImNoYXIiLCJhcmdzIjpbInNob3ciLCLmsrvlronntq3mjIHpg6jpmorpmorlk6HvvJIiLCJDaF9Qb2xpY2VfMiIsIjAuNjkiLCIwLjUiLCJmYWxzZSIsImtlZXAiLCIxLjIxIiwiaW5zdGFudCJdfSx7ImtpbmQiOiJjaGFyIiwiYXJncyI6WyJvcmRlciIsIuayu+Wuiee2reaMgemDqOmaiumaiuWToe+8kiIsIjEiXX0seyJraW5kIjoiY2hhciIsImFyZ3MiOlsib3JkZXIiLCLmsrvlronntq3mjIHpg6jpmorpmorlk6HvvJMiLCIxIl19XX0=">>
+<<dialogue_stage "eyJjb21tYW5kcyI6W3sia2luZCI6ImNoYXIiLCJhcmdzIjpbIm1vdmUiLCLmsrvlronntq3mjIHpg6jpmorpmorlk6EiLCIwLjg4IiwiaW5zdGFudCJdfSx7ImtpbmQiOiJjaGFyIiwiYXJncyI6WyJzaG93Iiwi5oim6ZeY5ZOhIiwiQ2hfQXJteV9NYWxlIiwiMC4xIiwiMC41IiwidHJ1ZSIsImtlZXAiLCIxLjIyIl19LHsia2luZCI6ImNoYXIiLCJhcmdzIjpbInNob3ciLCLmsrvlronntq3mjIHpg6jpmorpmorlk6HvvJIiLCJDaF9Qb2xpY2UiLCIwLjY1IiwiMC41IiwiZmFsc2UiLCIxIiwiMS4yMiJdfSx7ImtpbmQiOiJjaGFyIiwiYXJncyI6WyJzaG93Iiwi5rK75a6J57at5oyB6YOo6ZqK6ZqK5ZOh77yTIiwiQ2hfUG9saWNlIiwiMS4xIiwiMC41IiwiZmFsc2UiLCIxIiwiMS4yMiJdfV19">>
 戦闘員: 「フシュ～！ギギッ！ギギギギッ！！」
 治安維持部隊隊員２: 「くそっ、一体一体がつええのに、倒しても倒しても沸いて出てきやがるっ！」
 治安維持部隊隊員: 「動揺するな！私たちは訓練を受けた精鋭部隊だ！冷静に戦えば勝てない相手ではない！」
@@ -72,14 +72,14 @@ title: Prologue
 治安維持部隊隊員: 「「うわあああっ！？」」
 怪人の姿が見えなくなったと思うと、いたるところで血しぶきが上がる
 ミノカサゴ怪人: 「いぇーい！５キルコンボ！今日もルナは大活躍なのでした～！！」
-<<dialogue_stage "eyJjb21tYW5kcyI6W3sia2luZCI6ImNoYXIiLCJhcmdzIjpbIm1vdmUiLCLjg5/jg47jgqvjgrXjgrTmgKrkuroiLCIwLjI4IiwiaW5zdGFudCJdfSx7ImtpbmQiOiJjaGFyIiwiYXJncyI6WyJzaG93Iiwi44K144K944Oq5oCq5Lq6IiwiQ2hfU2NvcnBpb24iLCIwIiwiMC41IiwidHJ1ZSIsImtlZXAiLCIxLjMxIiwiaW5zdGFudCJdfSx7ImtpbmQiOiJjaGFyIiwiYXJncyI6WyJ0aW50Iiwi5rK75a6J57at5oyB6YOo6ZqK6ZqK5ZOh77yTIiwiYmxhY2siLCJpbnN0YW50Il19LHsia2luZCI6ImNoYXIiLCJhcmdzIjpbInRpbnQiLCLmsrvlronntq3mjIHpg6jpmorpmorlk6HvvJMiLCJ3aGl0ZSIsImluc3RhbnQiXX0seyJraW5kIjoiY2hhciIsImFyZ3MiOlsidGludCIsIuOCteOCveODquaAquS6uiIsImJsYWNrIiwiaW5zdGFudCJdfV19">>
+<<dialogue_stage "eyJjb21tYW5kcyI6W3sia2luZCI6ImNoYXIiLCJhcmdzIjpbIm1vdmUiLCLjg5/jg47jgqvjgrXjgrTmgKrkuroiLCIwLjI4IiwiaW5zdGFudCJdfSx7ImtpbmQiOiJjaGFyIiwiYXJncyI6WyJzaG93Iiwi44K144K944Oq5oCq5Lq6IiwiQ2hfU2NvcnBpb24iLCIwIiwiMC41IiwidHJ1ZSIsIjEiLCIxLjMxIiwidGludD0jMDAwMDAwIl19LHsia2luZCI6ImNoYXIiLCJhcmdzIjpbInRpbnQiLCLmsrvlronntq3mjIHpg6jpmorpmorlk6HvvJMiLCJibGFjayIsImluc3RhbnQiXX0seyJraW5kIjoiY2hhciIsImFyZ3MiOlsidGludCIsIuayu+Wuiee2reaMgemDqOmaiumaiuWToe+8kyIsIndoaXRlIiwiaW5zdGFudCJdfV19">>
 ？？？: 「あまりやりすぎるなよ。ボスの命令は素体になりそうな人間を捕獲する事なのだからナ」
 <<dialogue_stage "eyJjb21tYW5kcyI6W3sia2luZCI6ImNoYXIiLCJhcmdzIjpbIm9yZGVyIiwi44Of44OO44Kr44K144K05oCq5Lq6IiwiMCJdfSx7ImtpbmQiOiJjaGFyIiwiYXJncyI6WyJvcmRlciIsIuODn+ODjuOCq+OCteOCtOaAquS6uiIsIjAiXX0seyJraW5kIjoiY2hhciIsImFyZ3MiOlsib3JkZXIiLCLjgrXjgr3jg6rmgKrkuroiLCIxIl19LHsia2luZCI6ImNoYXIiLCJhcmdzIjpbImZhY2UiLCLjg5/jg47jgqvjgrXjgrTmgKrkuroiLCJDaF9SdW5hX1RGX2RlZmF1bHQiLCJpbnN0YW50Il19XX0=">>
 ミノカサゴ怪人: 「わかってるって～。これでもちゃんと死なない様に手加減したんだから～」
 <<dialogue_stage "eyJjb21tYW5kcyI6W3sia2luZCI6ImNoYXIiLCJhcmdzIjpbIm9yZGVyIiwi44Of44OO44Kr44K144K05oCq5Lq6IiwiMCJdfSx7ImtpbmQiOiJjaGFyIiwiYXJncyI6WyJvcmRlciIsIuOCteOCveODquaAquS6uiIsIjEiXX1dfQ==">>
 治安維持部隊隊員２: 「ひいっ、なんだあのでかいの！？まさか…怪人がもう一体！？」
 治安維持部隊隊員: 「ひるむな！貴様ら、怪人に集中攻撃だ！！」
-<<char "order" "サソリ怪人" 0>>
+<<dialogue_stage "eyJjb21tYW5kcyI6W3sia2luZCI6ImNoYXIiLCJhcmdzIjpbIm9yZGVyIiwi44K144K944Oq5oCq5Lq6IiwiMCJdfSx7ImtpbmQiOiJjaGFyIiwiYXJncyI6WyJzaGFrZSIsIuOCteOCveODquaAquS6uiIsIjEiXX1dfQ==">>
 ダッ、ダダダダダダダンッ！
 <<dialogue_stage "eyJjb21tYW5kcyI6W3sia2luZCI6ImNoYXIiLCJhcmdzIjpbInRpbnQiLCLjgrXjgr3jg6rmgKrkuroiLCJ3aGl0ZSIsImluc3RhbnQiXX0seyJraW5kIjoiY2hhciIsImFyZ3MiOlsic2hha2UiLCLjgrXjgr3jg6rmgKrkuroiLCIxIl19LHsia2luZCI6ImNoYXIiLCJhcmdzIjpbInNoYWtlIiwi44K144K944Oq5oCq5Lq6IiwiMSJdfV19">>
 ？？？: 「フンッ！きかんワッ！」
@@ -96,23 +96,21 @@ title: Prologue
 ミノカサゴ怪人: 「あははっ！武器持った大の大人達がなさけな～い」
 サソリ怪人: 「フンッ、こいつらも戦闘員に改造すれば少しは役に立つだろう」
 ミノカサゴ怪人: 「アハハッ！じゃあそろそろこの辺ぶっ壊して、こいつら連れ帰っちゃおうか！」
-<<dialogue_stage "eyJjb21tYW5kcyI6W3sia2luZCI6ImNoYXIiLCJhcmdzIjpbImhpZGUiLCLjg5/jg47jgqvjgrXjgrTmgKrkuroiLCIwLjUiXX0seyJraW5kIjoiY2hhciIsImFyZ3MiOlsiaGlkZSIsIuayu+Wuiee2reaMgemDqOmaiumaiuWToSIsIjAuNSJdfSx7ImtpbmQiOiJjaGFyIiwiYXJncyI6WyJoaWRlIiwi5rK75a6J57at5oyB6YOo6ZqK6ZqK5ZOh77yTIiwiMC41Il19LHsia2luZCI6ImNoYXIiLCJhcmdzIjpbImhpZGUiLCLmsrvlronntq3mjIHpg6jpmorpmorlk6HvvJIiLCIwLjUiXX0seyJraW5kIjoiY2hhciIsImFyZ3MiOlsiaGlkZSIsIuOCteOCveODquaAquS6uiIsIjAuNSJdfSx7ImtpbmQiOiJjaGFyIiwiYXJncyI6WyJzaG93Iiwi5rK75a6J57at5oyB6YOo6ZqK6ZqK5ZOh77ySIiwiQ2hfVG9rYV9Cb2R5X1RGIiwiMC41IiwiMC41IiwiZmFsc2UiLCJrZWVwIiwiMS4yMSJdfSx7ImtpbmQiOiJjaGFyIiwiYXJncyI6WyJzaG93Iiwi44OU44Ol44Ki44OX44Oq44OU44O844OBIiwiQ2hfVG9rYV9Cb2R5X1RGIiwiMC41IiwiMC41IiwiZmFsc2UiXX1dfQ==">>
-<<dialogue_stage "eyJjb21tYW5kcyI6W3sia2luZCI6ImNoYXIiLCJhcmdzIjpbImhpZGUiLCLmsrvlronntq3mjIHpg6jpmorpmorlk6HvvJIiLCIwLjUiXX0seyJraW5kIjoiY2hhciIsImFyZ3MiOlsic2NhbGUiLCLjg5Tjg6XjgqLjg5fjg6rjg5Tjg7zjg4EiLCIxLjIxIiwiaW5zdGFudCJdfSx7ImtpbmQiOiJjaGFyIiwiYXJncyI6WyJmYWNlIiwi44OU44Ol44Ki44OX44Oq44OU44O844OBIiwiQ2hfVG9rYV9GYWNlX2RlZmF1bHQiLCJpbnN0YW50Il19LHsia2luZCI6ImNoYXIiLCJhcmdzIjpbInNob3ciLCLnmb3ltI7moYPpppkiLCJDaF9Ub2thX0JvZHlfQ2FzdWFsIiwiMC41IiwiMC41IiwiZmFsc2UiXX0seyJraW5kIjoiY2hhciIsImFyZ3MiOlsic2hvdyIsIueZveW0juahg+mmmSIsIkNoX1Rva2FfRmFjZV9kZWZhdWx0IiwiMC41IiwiMC41IiwiZmFsc2UiXX1dfQ==">>
-<<dialogue_stage "eyJjb21tYW5kcyI6W3sia2luZCI6ImNoYXIiLCJhcmdzIjpbImhpZGUiLCLnmb3ltI7moYPpppkiLCIwLjUiXX0seyJraW5kIjoiY2hhciIsImFyZ3MiOlsic2hvdyIsIuODlOODpeOCouODl+ODquODlOODvOODgSIsIkNoX1Rva2FfQm9keV9URiIsIjAuNSIsIjAuNSIsImZhbHNlIl19LHsia2luZCI6ImNoYXIiLCJhcmdzIjpbInRpbnQiLCLjg5Tjg6XjgqLjg5fjg6rjg5Tjg7zjg4EiLCJibGFjayIsImluc3RhbnQiXX1dfQ==">>
+<<dialogue_stage "eyJjb21tYW5kcyI6W3sia2luZCI6ImNoYXIiLCJhcmdzIjpbImhpZGUiLCLjg5/jg47jgqvjgrXjgrTmgKrkuroiLCIwLjEiXX0seyJraW5kIjoiY2hhciIsImFyZ3MiOlsiaGlkZSIsIuOCteOCveODquaAquS6uiIsIjAuMSJdfSx7ImtpbmQiOiJjaGFyIiwiYXJncyI6WyJoaWRlIiwi5rK75a6J57at5oyB6YOo6ZqK6ZqK5ZOhIiwiMC4xIl19LHsia2luZCI6ImNoYXIiLCJhcmdzIjpbImhpZGUiLCLmsrvlronntq3mjIHpg6jpmorpmorlk6HvvJMiLCIwLjEiXX0seyJraW5kIjoiY2hhciIsImFyZ3MiOlsiaGlkZSIsIuayu+Wuiee2reaMgemDqOmaiumaiuWToe+8kiIsIjAuMSJdfSx7ImtpbmQiOiJjaGFyIiwiYXJncyI6WyJzaG93Iiwi44OU44Ol44Ki44OX44Oq44OU44O844OBIiwiQ2hfVG9rYV9URl9kZWZhdWx0IiwiMC41IiwiMC41IiwiZmFsc2UiLCJrZWVwIiwiMS4xMSIsInRpbnQ9IzAwMDAwMCJdfV19">>
 ？？？: 「そこまでよ！ヴェノムの怪人！」
-<<dialogue_stage "eyJjb21tYW5kcyI6W3sia2luZCI6ImNoYXIiLCJhcmdzIjpbIm1vdmUiLCLjg5Tjg6XjgqLjg5fjg6rjg5Tjg7zjg4EiLCIwLjI5IiwiaW5zdGFudCJdfSx7ImtpbmQiOiJjaGFyIiwiYXJncyI6WyJzaG93Iiwi44OU44Ol44Ki44OX44Oq44Of44Oz44OIIiwiQ2hfS2FlZGVfVEZfZGVmYXVsdCIsIjAuNzYiLCIwLjUiLCJ0cnVlIiwia2VlcCIsIjEuMjEiLCJpbnN0YW50Il19LHsia2luZCI6ImNoYXIiLCJhcmdzIjpbInRpbnQiLCLjg5Tjg6XjgqLjg5fjg6rjg5Tjg7zjg4EiLCJibGFjayIsImluc3RhbnQiXX0seyJraW5kIjoiY2hhciIsImFyZ3MiOlsidGludCIsIuODlOODpeOCouODl+ODquODn+ODs+ODiCIsImJsYWNrIiwiaW5zdGFudCJdfV19">>
+<<dialogue_stage "eyJjb21tYW5kcyI6W3sia2luZCI6ImNoYXIiLCJhcmdzIjpbIm1vdmUiLCLjg5Tjg6XjgqLjg5fjg6rjg5Tjg7zjg4EiLCIwLjI1IiwiMC4yIl19LHsia2luZCI6ImNoYXIiLCJhcmdzIjpbInNob3ciLCLjg5Tjg6XjgqLjg5fjg6rjg5/jg7Pjg4giLCJDaF9LYWVkZV9URl9kZWZhdWx0IiwiMC43NiIsIjAuNSIsInRydWUiLCJrZWVwIiwiMS4xMSIsImluc3RhbnQiLCJ0aW50PSMwMDAwMDAiXX1dfQ==">>
 ？？？: 「この街で悪事は見逃せません！」
-<<dialogue_stage "eyJjb21tYW5kcyI6W3sia2luZCI6ImNoYXIiLCJhcmdzIjpbInNob3ciLCLjg5Tjg6XjgqLjg6vjg7MiLCJDaF9QdXJlcnVuX2FuZ3J5IiwiMC41IiwiMC41IiwiZmFsc2UiLCJrZWVwIiwiMS4yMSJdfSx7ImtpbmQiOiJjaGFyIiwiYXJncyI6WyJ0aW50Iiwi44OU44Ol44Ki44Or44OzIiwiYmxhY2siLCJpbnN0YW50Il19XX0=">>
+<<dialogue_stage "eyJjb21tYW5kcyI6W3sia2luZCI6ImNoYXIiLCJhcmdzIjpbIm1vdmUiLCLjg5Tjg6XjgqLjg5fjg6rjg5/jg7Pjg4giLCIwLjgiLCJpbnN0YW50Il19LHsia2luZCI6ImNoYXIiLCJhcmdzIjpbIm1vdmUiLCLjg5Tjg6XjgqLjg5fjg6rjg5Tjg7zjg4EiLCIwLjIiLCJpbnN0YW50Il19LHsia2luZCI6ImNoYXIiLCJhcmdzIjpbInNob3ciLCLjg5Tjg6XjgqLjg6vjg7MiLCJDaF9QdXJlcnVuX2FuZ3J5IiwiMC41IiwiMC41IiwiZmFsc2UiLCJrZWVwIiwiMS4xMSIsInRpbnQ9IzAwMDAwMCJdfV19">>
 ？？？: 「ルンッ！」
-<<dialogue_stage "eyJjb21tYW5kcyI6W3sia2luZCI6ImNoYXIiLCJhcmdzIjpbInRpbnQiLCLjg5Tjg6XjgqLjg5fjg6rjg5Tjg7zjg4EiLCJ3aGl0ZSIsImluc3RhbnQiXX0seyJraW5kIjoiY2hhciIsImFyZ3MiOlsiZmFjZSIsIuODlOODpeOCouODl+ODquODlOODvOODgSIsIkNoX1Rva2FfRmFjZV9kZWZhdWx0IiwiaW5zdGFudCJdfSx7ImtpbmQiOiJjaGFyIiwiYXJncyI6WyJmYWNlIiwi44OU44Ol44Ki44OX44Oq44OU44O844OBIiwiQ2hfVG9rYV9Cb2R5X1RGIiwiaW5zdGFudCJdfSx7ImtpbmQiOiJjaGFyIiwiYXJncyI6WyJmYWNlIiwi44OU44Ol44Ki44OX44Oq44OU44O844OBIiwiQ2hfVG9rYV9GYWNlX2FuZ3J5IiwiaW5zdGFudCJdfV19">>
+<<dialogue_stage "eyJjb21tYW5kcyI6W3sia2luZCI6ImNoYXIiLCJhcmdzIjpbInRpbnQiLCLjg5Tjg6XjgqLjg5fjg6rjg5Tjg7zjg4EiLCIjZmZmZmZmIiwiaW5zdGFudCJdfSx7ImtpbmQiOiJjaGFyIiwiYXJncyI6WyJmYWNlIiwi44OU44Ol44Ki44OX44Oq44OU44O844OBIiwiQ2hfVG9rYV9URl9hbmdyeSIsImluc3RhbnQiXX1dfQ==">>
 ピュアプリピーチ: 「甘い香りが悪事を裁く…」
 ピュアプリピーチ: 「聖香天使ピュアプリピーチ！」
-<<dialogue_stage "eyJjb21tYW5kcyI6W3sia2luZCI6ImNoYXIiLCJhcmdzIjpbInRpbnQiLCLjg5Tjg6XjgqLjg5fjg6rjg5/jg7Pjg4giLCJ3aGl0ZSIsImluc3RhbnQiXX0seyJraW5kIjoiY2hhciIsImFyZ3MiOlsidGludCIsIuODlOODpeOCouODl+ODquODlOODvOODgSIsImdyYXkiLCJpbnN0YW50Il19LHsia2luZCI6ImNoYXIiLCJhcmdzIjpbInRpbnQiLCLjg5Tjg6XjgqLjg5fjg6rjg5Tjg7zjg4EiLCIjOGQ3YzdjIiwiaW5zdGFudCJdfV19">>
+<<char "tint" "ピュアプリミント" "#ffffff" 0.5>>
 ピュアプリミント: 「アロマな香りが世界を癒す…」
 ピュアプリミント: 「聖香天使ピュアプリミント！」
-<<char "tint" "ピュアルン" "white" "instant">>
+<<char "tint" "ピュアルン" "#ffffff" "instant">>
 ピュアルン: 「果実の妖精ピュアルンだルン！」
-<<dialogue_stage "eyJjb21tYW5kcyI6W3sia2luZCI6ImNoYXIiLCJhcmdzIjpbIm1vdmUiLCLjg5Tjg6XjgqLjg5fjg6rjg5Tjg7zjg4EiLCIwLjc0IiwiaW5zdGFudCJdfSx7ImtpbmQiOiJjaGFyIiwiYXJncyI6WyJmbGlwIiwi44OU44Ol44Ki44OX44Oq44Of44Oz44OIIiwiZmFsc2UiXX0seyJraW5kIjoiY2hhciIsImFyZ3MiOlsibW92ZSIsIuODlOODpeOCouODl+ODquODn+ODs+ODiCIsIjEuMTUiLCJpbnN0YW50Il19LHsia2luZCI6ImNoYXIiLCJhcmdzIjpbIm1vdmUiLCLjg5Tjg6XjgqLjg6vjg7MiLCIwLjk0IiwiaW5zdGFudCJdfSx7ImtpbmQiOiJjaGFyIiwiYXJncyI6WyJvcmRlciIsIuODlOODpeOCouODl+ODquODlOODvOODgSIsIjEiXX0seyJraW5kIjoiY2hhciIsImFyZ3MiOlsib3JkZXIiLCLjg5Tjg6XjgqLjg5fjg6rjg5/jg7Pjg4giLCIyIl19LHsia2luZCI6ImNoYXIiLCJhcmdzIjpbInNob3ciLCLjg5/jg47jgqvjgrXjgrTmgKrkuroiLCJDaF9SdW5hX1RGX2RlZmF1bHQiLCIwLjUiLCIwLjUiLCJmYWxzZSJdfSx7ImtpbmQiOiJjaGFyIiwiYXJncyI6WyJzaG93Iiwi44Of44OO44Kr44K144K05oCq5Lq6IiwiQ2hfUnVuYV9URl9hbmdyeSIsIjAuMjIiLCIwLjUiLCJ0cnVlIiwia2VlcCIsIjEuMjEiLCJpbnN0YW50Il19LHsia2luZCI6ImNoYXIiLCJhcmdzIjpbInNob3ciLCLjgrXjgr3jg6rmgKrkuroiLCJDaF9TY29ycGlvbiIsIi0wLjA0IiwiMC41IiwidHJ1ZSIsImtlZXAiLCIxLjMxIiwiaW5zdGFudCJdfSx7ImtpbmQiOiJjaGFyIiwiYXJncyI6WyJvcmRlciIsIuOCteOCveODquaAquS6uiIsIjMiXX1dfQ==">>
+<<dialogue_stage "eyJjb21tYW5kcyI6W3sia2luZCI6ImNoYXIiLCJhcmdzIjpbIm9yZGVyIiwi44OU44Ol44Ki44OX44Oq44OU44O844OBIiwiMSJdfSx7ImtpbmQiOiJjaGFyIiwiYXJncyI6WyJvcmRlciIsIuODlOODpeOCouODl+ODquODn+ODs+ODiCIsIjIiXX0seyJraW5kIjoiY2hhciIsImFyZ3MiOlsiZmxpcCIsIuODlOODpeOCouODl+ODquODn+ODs+ODiCIsImZhbHNlIl19LHsia2luZCI6ImNoYXIiLCJhcmdzIjpbIm1vdmUiLCLjg5Tjg6XjgqLjg5fjg6rjg5/jg7Pjg4giLCIxLjE1IiwiaW5zdGFudCJdfSx7ImtpbmQiOiJjaGFyIiwiYXJncyI6WyJtb3ZlIiwi44OU44Ol44Ki44Or44OzIiwiMC45NCIsImluc3RhbnQiXX0seyJraW5kIjoiY2hhciIsImFyZ3MiOlsibW92ZSIsIuODlOODpeOCouODl+ODquODlOODvOODgSIsIjAuNzQiLCJpbnN0YW50Il19LHsia2luZCI6ImNoYXIiLCJhcmdzIjpbInNob3ciLCLjgrXjgr3jg6rmgKrkuroiLCJDaF9TY29ycGlvbiIsIjAiLCIwLjUiLCJ0cnVlIiwia2VlcCIsIjEuMjIiXX0seyJraW5kIjoiY2hhciIsImFyZ3MiOlsic2hvdyIsIuODn+ODjuOCq+OCteOCtOaAquS6uiIsIkNoX1J1bmFfVEZfYW5ncnkiLCIwLjI1IiwiMC41IiwidHJ1ZSIsImtlZXAiLCIxLjExIl19XX0=">>
 ミノカサゴ怪人: 「あ゛ああ！また出てきたぁ！！」
 <<char "tint" "ピュアプリピーチ" "white" "instant">>
 ピュアプリピーチ: 「まったく…、この前あんなにやられたっていうのに…懲りないのね」
@@ -296,6 +294,31 @@ title: Tutorial_End
 
 // Sheet: メインストーリー
 
+title: Story_Day5
+---
+その日の夜…
+===
+
+title: Story_Day10_1
+---
+奥殿テトラ: 「お、お疲れ様です、大幹部様！」
+奥殿テトラ: 「すこしお時間よろしいでしょうか…？」
+奥殿テトラ: 「幹部様によるピュアプリピーチへの調教の結果ですが…」
+奥殿テトラ: 「現在のピュアプリピーチの力であれば、現在の怪人の力を結集すれば十分勝てる水準にあると判断しました！」
+奥殿テトラ: 「そ、そこでご相談なのですが…」
+奥殿テトラ: 「調教を次の段階に進めるため、新たな作戦を提案します！」
+奥殿テトラ: 「題して、ピュアプリピーチ屈辱敗北作戦です！」
+奥殿テトラ: 「まず、ピュアプリピーチを怪人達で制圧し、凌辱して屈服させます」
+奥殿テトラ: 「この経験でピーチの記憶に敗北と凌辱を刻み込むことで、幹部様の作戦を次のステージへと進められるでしょう…」
+奥殿テトラ: 「ど、どうなさいましょう…準備は整っておりますが…作戦を実行しますか？」
+===
+
+title: Story_Day10_1_A
+---
+大幹部: 「作戦を実行しよう」
+大幹部: 「今回は見送ろう」
+===
+
 
 // Sheet: 朝会話
 
@@ -336,35 +359,358 @@ title: Conversation_Day1_C
 白崎桃香: 「とりあえず今はそっとしておこうかな…」
 ===
 
+title: Conversation_Day2
+---
+白崎桃香: 「おはよ～、ピュアルン。今日も頑張ろうね」
+ピュアルン: 「おはようルン！桃香！」
+白崎桃香: 「ふうっ…やっぱり朝飲む紅茶はスッキリするわね…」
+白崎桃香: 「そういえば、ピュアルンも何か好きな飲みものあるのかしら…？」
+===
+
+title: Conversation_Day2_A
+---
+ピュアルン: 「レモンティーが好きルン！」
+白崎桃香: 「へー、レモンティーね…ピュアルンも好きなんだ…」
+白崎桃香: 「あのレモンの風味、私も好きなんだよね」
+白崎桃香: (う～ん、飲んでるところ見た事ないけど…？)
+白崎桃香: (よく考えたらピュアルンのオフの姿とかあまり見たことないわね)
+===
+
+title: Conversation_Day2_B
+---
+ピュアルン: 「コーヒーが好きルン！」
+白崎桃香: 「へー、コーヒーね…」
+白崎桃香: 「かわいい顔して…結構シブいのが好きなのね」
+白崎桃香: (ピュアルンってどこからコーヒー出してるんだろう？)
+白崎桃香: (あの小さい腕で豆とか引けるのかしら…？)
+白崎桃香: (よく考えたらピュアルンのオフの姿とかあまり見たことないわね)
+===
+
+title: Conversation_Day2_C
+---
+ピュアルン: 「お酒が好きルン！」
+白崎桃香: 「お、お酒…！？」
+白崎桃香: 「ピュアルン…かわいい顔して結構お酒とか飲むのね…以外かも」
+白崎桃香: 「ま、まあ…イメージと違うけど…好みは人それぞれだもんね！」
+白崎桃香: (う～ん、飲んでるところ見た事ないけど…？)
+白崎桃香: (よく考えたらピュアルンのオフの姿とかあまり見たことないわね)
+===
+
+title: Conversation_Day3
+---
+白崎桃香: 「おはようピュアルン。今日も頑張ろうね」
+ピュアルン: 「おはようルン！桃香！」
+白崎桃香: 「う～ん、最近ヴェノマータの動きが活発な気がする…」
+白崎桃香: 「楓がいない時に限って…困ったわね…」
+===
+
+title: Conversation_Day3_A
+---
+ピュアルン: 「桃香なら大丈夫だルン！」
+白崎桃香: 「ふふっ、ありがとうピュアルン！」
+白崎桃香: 「まあ、まだまだ全然ヴェノマータなんかに負ける気はしないけど…」
+白崎桃香: 「油断せずに頑張っていこう！」
+===
+
+title: Conversation_Day3_B
+---
+ピュアルン: 「ちょっと不安ルン…」
+白崎桃香: 「う～ん、そうね…」
+白崎桃香: 「まだ全然ヴェノマータなんかに負ける気はしないけど…」
+白崎桃香: 「ヴェノマータの事だからどんな卑怯なことしてくるかわからないし…」
+白崎桃香: 「気を緩めずに行こう！」
+===
+
+title: Conversation_Day3_C
+---
+ピュアルン: 「そろそろ桃香でも敗けそうルン！」
+白崎桃香: 「ええっ！？そうかな！？」
+白崎桃香: 「う～ん、私は全然負ける気はしないけど…」
+白崎桃香: 「慢心しないようにしないと…油断はしてられないわね」
+白崎桃香: 「正直に言ってくれてありがとう、ピュアルン！」
+===
+
+title: Conversation_Day4
+---
+白崎桃香: 「おはようピュアルン。今日も頑張ろうね」
+ピュアルン: 「おはようルン！桃香！」
+白崎桃香: 「んしょ…んしょ…う～んっ…！」
+白崎桃香: 「ふうっ…朝にストレッチするのは気持ちいいわね…」
+白崎桃香: 「もっと強くなるために…やった方がいいストレッチってあるのかしら…？」
+===
+
+title: Conversation_Day4_A
+---
+ピュアルン: 「ラジオ体操とかどうルン？」
+白崎桃香: 「ラジオ体操ね…久しぶりに聞いたかも」
+白崎桃香: 「確かに朝にちょうどいいかもしれないわね…やってみようかな」
+白崎桃香: 「ありがとうね、ピュアルン！」
+===
+
+title: Conversation_Day4_B
+---
+ピュアルン: 「やるならもっとキツいエクササイズがいいと思うルン！」
+白崎桃香: 「確かにヴェノマータと戦うならもっときついエクササイズがいいのかしら…？」
+白崎桃香: 「腕立て伏せとか…腹筋とか？」
+白崎桃香: 「朝からはちょっときついけど…それくらいやった方がいいかもしれないわね…」
+白崎桃香: 「ありがとうピュアルン、もうちょっと強度を上げてみるわ！」
+===
+
+title: Conversation_Day4_C
+---
+ピュアルン: 「ボクが調べてきたヴェノマータ戦闘員式ストレッチとかどうルン？」
+白崎桃香: 「ヴェノマータ戦闘員式ストレッチ！？」
+白崎桃香: 「う～ん、さ、流石に抵抗あるかも…」
+白崎桃香: 「でも、効果があるなら…やってみようかな？」
+白崎桃香: 「いややっぱりなし！よく考えたらヴェノマータの戦闘員って全然強くないし！」
+===
+
+title: Conversation_Day5
+---
+白崎桃香: 「んうっ…おはよう……ピュアルン…」
+ピュアルン: 「おはようルン！桃香！」
+白崎桃香: 「ううっ…なんか変な夢見た気がする…」
+白崎桃香: 「なんか…すごく強い怪人と戦っていたような」
+白崎桃香: 「まさか私が負ける事なんてないと思うけど…やっぱり心の奥では不安に思っているのかしら…」
+===
+
+title: Conversation_Day5_A
+---
+ピュアルン: 「桃香が負けるわけないルン！」
+白崎桃香: 「う～ん、私もそう思うけど…」
+白崎桃香: 「ヴェノマータの戦い方はだんだんいやらしくなってきてる感じがするし…」
+白崎桃香: 「もしかしたらもっと強い怪人も出てくるかもしれないし…」
+白崎桃香: 「うん…あまり油断はできないわね」
+白崎桃香: 「ありがとピュアルン、励ましてくれて！」
+===
+
+title: Conversation_Day5_B
+---
+ピュアルン: 「ネガティブになっちゃだめだルン！」
+白崎桃香: 「う、うん、そうだよね…」
+白崎桃香: 「心の状態がピュアプリパワーに影響を与えるらしいし…」
+白崎桃香: 「悪い事ばっかり考えてると、勝てる戦いも勝てなくなっちゃうかも…」
+白崎桃香: 「うん、目の前の事に集中しよう！」
+白崎桃香: 「ありがと、ピュアルン！」
+===
+
+title: Conversation_Day5_C
+---
+ピュアルン: 「負けてもいい経験になるルン！」
+白崎桃香: 「そうそう…何事も経験……って！」
+白崎桃香: 「私が負けちゃったら絶対ダメでしょ！」
+白崎桃香: 「私が怪人に負けたら街の人がどうなっちゃうか分からないし…」
+白崎桃香: 「私もヴェノマータに連れ去られて怪人にされちゃうかも…」
+白崎桃香: 「そ、そんなの絶対ダメ！うん、もっとしっかりしないと！」
+===
+
+title: Conversation_Day6
+---
+白崎桃香: 「おはようピュアルン～」
+ピュアルン: 「おはようルン！桃香！」
+白崎桃香: 「ちょっと思ったんだけど…」
+白崎桃香: 「ピュアルンって…なんの妖精なんだろう？…猫…それともキツネ？」
+ピュアルン: 全く考えた事もなかった。適当に答えて受け流そう
+===
+
+title: Conversation_Day6_A
+---
+ピュアルン: 「ネコの妖精だルン！」
+白崎桃香: 「ふうん…ネコなんだ…」
+白崎桃香: 「確かにネコなら昼寝してたり気まぐれなことも説明つくわね…」
+白崎桃香: 「見たことないけど、実は肉とか欲しかったりするのかな…？」
+白崎桃香: 「よく考えたら…ピュアルンってどこから来たんだろう？」
+白崎桃香: 「ピュアプリピーチの力もよくわからないし…」
+白崎桃香: 「ううっ、考えたら頭痛くなってきた…」
+白崎桃香: 「また今度詳しく教えてね！」
+===
+
+title: Conversation_Day6_B
+---
+ピュアルン: 「ピュアルンランドの妖精だルン！」
+白崎桃香: 「ピュアルンランド…う～んなんかすごそう…」
+白崎桃香: 「よく考えたら…ピュアルンってどこから来たんだろう？」
+白崎桃香: 「ピュアプリピーチの力もよくわからないし…」
+白崎桃香: 「ううっ、考えたら頭痛くなってきた…」
+白崎桃香: 「また今度詳しく教えてね！」
+===
+
+title: Conversation_Day6_C
+---
+ピュアルン: 「ヴェノマータによって生み出された実験動物だルン！」
+白崎桃香: 「じ、実験動物…！？」
+白崎桃香: 「衝撃の事実なんだけど…」
+ピュアルン: 「じょ、冗談だルン！」
+白崎桃香: 「なんだ…流石にそうよね…」
+白崎桃香: 「よく考えたら…ピュアルンってどこから来たんだろう？」
+白崎桃香: 「ピュアプリピーチの力もよくわからないし…」
+白崎桃香: 「ううっ、考えたら頭痛くなってきた…」
+白崎桃香: 「また今度詳しく教えてね！」
+===
+
+title: Conversation_Day7
+---
+白崎桃香: 「おはようピュアルン！」
+ピュアルン: 「おはようルン！桃香！」
+白崎桃香: 「ふうっ…朝って独特のいい香りがするわよね…」
+白崎桃香: 「例えるなら…開けたての石鹸と森のにおい…って感じ？」
+白崎桃香: 「ピュアルンも好きなにおいとかってあったりする？」
+===
+
+title: Conversation_Day7_A
+---
+ピュアルン: 「おふとんのにおいが好きだルン！」
+白崎桃香: 「おふとんのにおいね…私も好き！」
+白崎桃香: 「天気のいい日に干したふとんって独特のいい匂いがするわよね」
+白崎桃香: 「たとえが難しいけど…なんか懐かしい感じの匂い…」
+白崎桃香: 「ふぁ…朝なのに眠くなってきちゃった…これから一日始まるから気合入れないと！」
+===
+
+title: Conversation_Day7_B
+---
+ピュアルン: 「焼肉のにおいが好きだルン！」
+白崎桃香: 「焼肉のにおい…うん、私も好きだけど…」
+白崎桃香: 「ピュアルンって果物のにおいとかが好きなイメージあったけど、やっぱり肉食獣なのね…」
+白崎桃香: 「いつもペットフードあげてるけど…たまには生肉とか欲しかったりするの？」
+白崎桃香: (よく考えたら妖精なのにペットフード食べるっていうのも珍しい気がするわね…)
+===
+
+title: Conversation_Day7_C
+---
+ピュアルン: 「桃香のにおいが好きだルン！」
+白崎桃香: 「えっ…私のにおい…！？」
+白崎桃香: 「う～ん、これは喜んでいいのかな…？」
+白崎桃香: 「ま、まあペットに好かれてると思えば…悪い気はしないかな…」
+白崎桃香: 「ありがとうね、ピュアルン！」
+===
+
+title: Conversation_Day8
+---
+白崎桃香: 「おはようピュアルン～」
+ピュアルン: 「おはようルン！桃香！」
+白崎桃香: 「そういえばふと思ったんだけど…ピュアルンって普段なにしてるの？」
+白崎桃香: 「昼間はよくいなくなるし…夜もたまにいないわよね？」
+白崎桃香: 「もしよかったら、教えてくれないかしら？」
+ピュアルン: (…全く知らない…適当にごまかそう)
+===
+
+title: Conversation_Day8_A
+---
+ピュアルン: 「ピュアルンランドに行ってるルン！」
+白崎桃香: 「ピュアルンランド…そんなところがあるのね」
+白崎桃香: 「ピュアルンみたいなのがいっぱいいるのかしら…？」
+白崎桃香: 「う～ん、いけるなら行ってみたいけど…」
+白崎桃香: 「ピュアプリピーチの力の源もそこにあるのかしら？」
+===
+
+title: Conversation_Day8_B
+---
+ピュアルン: 「ヴェノマータを偵察してるルン！」
+白崎桃香: 「やっぱり…そんな事してくれてたんだ」
+白崎桃香: 「頑張ってくれてるのは偉いけど…」
+白崎桃香: 「もしもヴェノマータに捕まっちゃったりしたら大変だし…」
+白崎桃香: 「少しでも危ないと思ったらすぐに逃げるのよ？」
+===
+
+title: Conversation_Day8_C
+---
+ピュアルン: 「仲間のピュアルン族とデートしてるルン！」
+白崎桃香: 「で、デート！？ピュアルン、そんなことしてたんだ…」
+白崎桃香: 「へえ…ピュアルンもなかなか隅に置けないわね！」
+白崎桃香: (そういえばピュアルンってオスとメスのどっちなんだろう…)
+白崎桃香: (…よく考えればピュアルンのアソコとかどうなってるかとか見た事ないわね…)
+白崎桃香: 「あ、ありがとうねピュアルン！教えてくれて！」
+===
+
+title: Conversation_Day9
+---
+白崎桃香: 「ふああ…おはようピュアルン～」
+ピュアルン: 「おはようルン！桃香！」
+白崎桃香: 「う～ん、今日は体を動かしたい気分ね…」
+白崎桃香: 「何やろうかな…結構ハード目なスポーツがしたいかも…」
+===
+
+title: Conversation_Day9_A
+---
+ピュアルン: 「ランニングがいいと思うルン！」
+白崎桃香: 「ふーん、ランニングね…」
+白崎桃香: 「結構いいかもしれないわね！」
+白崎桃香: 「ただ…ランニングって結構胸が揺れるのが難点なのよね…」
+白崎桃香: 「これってピュアルンの魔法で何とかならないのかしらね？」
+白崎桃香: 「うう…最近また大きくなった気がするし…」
+白崎桃香: 「胸が大きいのも大変ね…」
+===
+
+title: Conversation_Day9_B
+---
+ピュアルン: 「水泳がいいと思うルン！」
+白崎桃香: 「ふーん、水泳ね…」
+白崎桃香: 「うん、いいかもね！」
+白崎桃香: 「う～ん、でもあんまり人が多い時間にはいきたくないかも…」
+白崎桃香: 「たまに私の水着をいやらしい目で見てくる男の人とかいるのよね…」
+白崎桃香: 「うう…それに最近また大きくなった気がするし…」
+白崎桃香: 「胸が大きいのも大変ね…」
+===
+
+title: Conversation_Day9_C
+---
+ピュアルン: 「プロレスがいいと思うルン！」
+白崎桃香: 「ふーん、プロレス…」
+白崎桃香: 「って、プロレス！？」
+白崎桃香: 「いや、プロレスなんてどこでやるのよ？」
+白崎桃香: 「ま、まあ確かにハードに体を動かすと思うけど…」
+白崎桃香: (う～ん、でもちょっと興味あるかも…)
+白崎桃香: (合法的に人と戦えるなんてちょっと楽しそう…)
+白崎桃香: 「と、とにかく別の案で！」
+===
+
+title: Conversation_Day10
+---
+白崎桃香: 「ふああ…おはようピュアルン～」
+===
+
 
 // Sheet: 外出アクション
 
-title: Onsen_1
+title: Onsen_Tutorial
 ---
-ピュアルン: 「ここがヴェノマータに繋がりがある疑惑の政治家たちがよく集まっていると噂される温泉だルン！」
+ピュアルン: 「ここはヴェノマータに繋がりがある疑惑の政治家たちがよく集まっていると噂される温泉だルン！」
 白崎桃香: 「うーん、見た感じ普通の温泉だけど…」 #line:6ee08e47ead7466b9c231f98b23517a2
 ピュアルン: 「桃香にはここにバイトとして潜入して、噂が本当か確かめてほしいんだルン！」 #line:d05810f2f69c4b7797245a7e75cdc390
 白崎桃香: 「そうね…それなら裏でヴェノマータがどう暗躍してるかわかるかもしれないし…」
-白崎桃香: 「バイトとして潜入してみよう！」
-女将: 「はい！それでは研修はここまで、さっそく接客に移ってもらうのですが…」
+白崎桃香: 「バイトに応募して潜入してみよう！」
+===
+
+title: Onsen_0
+---
+桃香は旅館のバイトとして潜入し、女将によって研修を受けた
+===
+
+title: Onsen_1
+---
+女将: 「はい！それでは旅館の研修はここまで、今から早速接待をしてもらいますが…」
 女将: 「新入りの桃香さん！」
 白崎桃香: 「は、はいっ！」
 女将: 「本日接客してもらう先生方はこの旅館をとっても贔屓にしてくださるお得意様ですからね！」
 女将: 「先生方のご機嫌をそこねたらこの旅館がどれだけ損失を被るか…」
 女将: 「“くれぐれも！”先生方のご機嫌をそこねる事が無いように、お願いしますよ？」
 白崎桃香: 「は、はい！お客様にご満足していただけるよう、一生懸命接客します！」
+白崎桃香: 「ほ、本日お酌させていただきます、と、桃香です…」
 男: 「いやー、今日のお酌をしてくれる娘はこれまたずいぶんべっぴんさんですなあ」
 男: 「ムヒヒッ！そうですなあ、この宿にまだこんなかわいらしい娘が残っているとは」
-白崎桃香: 「あはは…ありがとうございます…」
-白崎桃香: (ううっ…男の人のお酌をするのは…覚悟はしてたけど)
-白崎桃香: (右の人……肩に手置いてきてるし…思ったより距離が近いわね…)
+白崎桃香: 「あ、あはは…ありがとうございます…」
+白崎桃香: (ううっ…男の人のお酌をするの…覚悟はしてたけど)
+白崎桃香: (右の人……肩に手置いてきてるし…思ったより距離が近くない…！？)
 さわさわ…
-白崎桃香: 「ひうっ…！やっ…」
+白崎桃香: 「ひうっ…！やっ…！？」
 やめてくださいと言おうとしたところで、桃香は思いとどまる
-白崎桃香: (……私が潜入した目的は、この人達がヴェノマータとつながってるか調べる事なんだから…機嫌を損ねないようにしないと…)
+白崎桃香: (……私が潜入した目的は、この人達がヴェノマータとつながってるか調べる事なんだから…)
+もみもみっ…！
 白崎桃香: (うっ…これ…完全にセクハラだけど…我慢…我慢…)
-「ほーれっ、ツンツン！」
+男: 「ムヒヒッ、気がききますなぁ？」
+男: 「お返しに桃香ちゃんにマッサージしてあげましょうかな？ムヒヒッ！」
 白崎桃香: 「あ、あははっ…！くすぐったいですぅ…！」
+白崎桃香: (うう～、で、でもこの人達下品すぎっ…早く帰りたいよぉ…)
 白崎桃香: 「あ、あははっ、や、やめっ…くすぐった…♥」
 ===
 
@@ -376,7 +722,7 @@ title: Onsen_2
 title: Onsen_3
 ---
 白崎桃香: 「………はあ、今日もこの旅館に潜入か…」 #line:6fd6883e2e854b20866c56bf1d8dedc1
-男: 「では皆さん、このスケベな夕食に乾杯！」
+男: 「では皆さん、この素晴らしい夕食に乾杯！」
 白崎桃香: (そ、そうだ…別のこと考えて気を紛らわそう…！)
 白崎桃香: (え、ええと…ブヒたろうの新しいぬいぐるみが…)
 男: 「ムホホッ！刺身の下から何か出てきましたぞ！」
