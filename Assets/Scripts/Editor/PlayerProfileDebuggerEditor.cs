@@ -45,7 +45,6 @@ public sealed class PlayerProfileDebuggerEditor : Editor
         DrawInt("Mental", PlayerProfile.Mental, debugger.SetMental);
         DrawInt("Physical", PlayerProfile.Physical, debugger.SetPhysical);
         DrawInt("Sexual", PlayerProfile.Sexual, debugger.SetSexual);
-        DrawInt("Technical", PlayerProfile.Technical, debugger.SetTechnical);
 
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("Date and time", EditorStyles.boldLabel);

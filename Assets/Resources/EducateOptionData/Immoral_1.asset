@@ -12,10 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ef92b0100554285afdec5cc51b6a8e7, type: 3}
   m_Name: Immoral_1
   m_EditorClassIdentifier: Assembly-CSharp::EducateOptionData
-  energyCost: 1
+  energyCost: 0
   icon: {fileID: 21300000, guid: b7b7adf5d0e342d08f8f419f65666839, type: 3}
   image: {fileID: -5082875346649269656, guid: 69cc14010bd29284c8a9626ff56c6c48, type: 3}
   nameID: Educate.Immoral_Name_1
   descriptionID: Educate.Immoral_Description_1
   dialogueID: Educate.Immoral_Dialog_1
-  availableDayTime: 00000000010000000200000003000000
+  effects:
+    monstrificationProgress: 3
+    mental: 3
+    physical: 0
+    sexual: 0
+    money: 0
+    battlePoints: 0
+    researchPoints: 0

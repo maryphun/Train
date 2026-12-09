@@ -12,10 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ef92b0100554285afdec5cc51b6a8e7, type: 3}
   m_Name: Mouth_1
   m_EditorClassIdentifier: Assembly-CSharp::EducateOptionData
-  energyCost: 1
+  energyCost: 0
   icon: {fileID: -2223468731363448917, guid: ccd734466474c5c4c929483f1803fadb, type: 3}
-  image: {fileID: 8225795129191342743, guid: f124a37c2104ff34796a6593a46e3a25, type: 3}
+  image: {fileID: -2223468731363448917, guid: ccd734466474c5c4c929483f1803fadb, type: 3}
   nameID: Educate.Mouth_Name_1
   descriptionID: Educate.Mouth_Description_1
   dialogueID: Educate.Mouth_Dialog_1
-  availableDayTime: 00000000010000000200000003000000
+  effects:
+    monstrificationProgress: 1
+    mental: 0
+    physical: 4
+    sexual: 1
+    money: 0
+    battlePoints: 0
+    researchPoints: 0

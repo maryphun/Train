@@ -20,7 +20,11 @@ it does not start a new game, change scenes, or resume an in-progress dialogue/b
 Profile change events refresh active subscribers such as `MainMenuManager`; other UI may need
 its own refresh after loading.
 Do not call `PlayerProfile.Initialization()` after loading, since that resets the loaded data.
-`TitleManager.OnClickLoad` is still a UI integration point for you to choose a slot/scene.
+The Title screen's Load panel opens MainMenu with a fade after the selected slot loads
+successfully. Loading a slot from MainMenu refreshes it with a scene restart.
+If loading fails, the panel stays open for another selection.
+The **Auto Save** row reads slot `SaveLoad.AutoSaveSlotID` (4), which is where
+`SaveLoad.AutoSave()` writes. The numbered manual slots use IDs 0 through 2.
 
 ## Files and metadata
 
@@ -100,24 +104,32 @@ Older save files without Energy load it as `0`; no schema migration is required.
 Snapshots copy arrays/lists/records so changing a snapshot does not mutate the active profile.
 
 Character stats are editable integer properties on `PlayerProfile` and appear under the same names
-in the save file's `PlayerProfile` object: `MonstrificationProgress`, `Mental`, `Physical`, `Sexual`,
-and `Technical`. For example, `PlayerProfile.Mental += 5;` increases the live value. New games
-and missing fields in older saves start at `0`. The save system preserves edited integer values.
+in the save file's `PlayerProfile` object: `MonstrificationProgress`, `Mental`, `Physical`, and
+`Sexual`. For example, `PlayerProfile.Mental += 5;` increases the live value. New games
+and missing fields in older saves start at `0`. The save system preserves edited integer values
+and ignores the retired `Technical` field in older saves.
 
 Body sprites are resolved by name through `Resources/TokaBodyList` (default sprite and `spriteList`).
 Keep those names unique and stable. Register any selectable body sprite there before saving it.
 A missing body name uses the default sprite; an unknown nonempty name fails loading with a useful error.
 No Unity instance IDs or sprite asset references are written into JSON.
 
-`AvailableEducationOption` stores education option asset names, for example `["Bareness_1", "Loyal_1"]`.
+`AvailableEducationOption` stores education option asset names, for example `["Shame_1", "Sentouin_1"]`.
 Loading resolves them from `Resources/EducateOptionData`, preserving the saved list order.
 Keep these asset names stable; renaming or deleting a saved option requires a save migration.
+Older saves map `Worship_1` and `Depravity` to `Depravity_1`, `Bareness_1` to `Shame_1`, and
+`Loyal_1` to `Sentouin_1`. They skip the retired `Hip_1` and `Multiple_1` entries. Loading
+leaves the original save file intact.
 An unknown, blank or null name fails loading before the live profile changes. Saving also rejects
 null or unregistered option assets instead of writing Unity object references.
-Missing or null lists in older saves receive the fixed 13 starter options from
+Missing or null lists in older saves receive the fixed 14 starter options from
 `CreateDefaultAvailableEducateOptionNames`; explicitly saved empty lists remain empty.
 New-game initialization uses the same starter set. Adding more assets to the folder does not
 automatically unlock them. This optional field keeps save schema version 1.
+
+`UnlockedMassageOptionIds` stores earned massage unlocks by their Inspector IDs. Call
+`PlayerProfile.UnlockMassageOption("option_id")` to add an unlock. Older saves with no list
+start with no earned unlocks, and options marked **Unlocked By Default** remain available.
 
 Technology unlocks currently follow `TechType` array order: append new enum entries before `maxCount`;
 do not reorder old entries without a migration. Added entries load as `false` from shorter arrays.

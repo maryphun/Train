@@ -72,7 +72,6 @@ public sealed class PlayerProfileDebugger : MonoBehaviour
     public bool SetMental(int value) => Execute(() => PlayerProfile.Mental = value, "Mental updated.");
     public bool SetPhysical(int value) => Execute(() => PlayerProfile.Physical = value, "Physical updated.");
     public bool SetSexual(int value) => Execute(() => PlayerProfile.Sexual = value, "Sexual updated.");
-    public bool SetTechnical(int value) => Execute(() => PlayerProfile.Technical = value, "Technical updated.");
 
     public bool AddOrUpdateBattler(BattlerData data, int level)
     {

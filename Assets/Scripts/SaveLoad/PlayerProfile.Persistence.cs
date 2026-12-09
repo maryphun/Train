@@ -27,10 +27,10 @@ public static partial class PlayerProfile
             Mental = Mental,
             Physical = Physical,
             Sexual = Sexual,
-            Technical = Technical,
             TokaBodySpriteName = bodyName,
             TokaAvailableBody = new List<int>(tokaAvailableBody),
             AvailableEducationOption = CaptureEducationOptionNames(),
+            UnlockedMassageOptionIds = new List<string>(unlockedMassageOptionIds),
             AvailableBattlerData = CopyBattlers(AvailableBattlerData)
         };
     }
@@ -56,6 +56,9 @@ public static partial class PlayerProfile
             ? new List<int>(data.TokaAvailableBody)
             : CreateDefaultAvailableBodies();
         List<EducateOptionData> educationOptions = ResolveEducationOptions(data.AvailableEducationOption);
+        List<string> massageUnlocks = data.UnlockedMassageOptionIds == null
+            ? new List<string>()
+            : new List<string>(data.UnlockedMassageOptionIds);
 
         // No gameplay limits are applied: edited resources and levels are preserved.
         // Restoring a snapshot does not generate live stat change notices.
@@ -63,7 +66,7 @@ public static partial class PlayerProfile
         mental = data.Mental;
         physical = data.Physical;
         sexual = data.Sexual;
-        technical = data.Technical;
+        unlockedMassageOptionIds = massageUnlocks;
 
         // Use the public setters so UI subscribers see values restored from a save.
         CurrentDate = data.CurrentDate;
@@ -79,6 +82,8 @@ public static partial class PlayerProfile
         AvailableBattlerData.Clear();
         AvailableBattlerData.AddRange(battlers);
         TokaCurrentBody = body;
+        CharacterStatsUpdated?.Invoke();
+        MassageOptionsChanged?.Invoke();
     }
 
     private static List<string> CaptureEducationOptionNames()
@@ -99,7 +104,28 @@ public static partial class PlayerProfile
     {
         var options = new List<EducateOptionData>();
         foreach (string name in names ?? CreateDefaultAvailableEducateOptionNames())
-            options.Add(ResolveEducationOption(name));
+        {
+            // Only these known retired entries are skipped. Other missing assets still fail validation.
+            switch (name)
+            {
+                case "Worship_1":
+                case "Depravity":
+                    options.Add(ResolveEducationOption("Depravity_1"));
+                    break;
+                case "Bareness_1":
+                    options.Add(ResolveEducationOption("Shame_1"));
+                    break;
+                case "Loyal_1":
+                    options.Add(ResolveEducationOption("Sentouin_1"));
+                    break;
+                case "Hip_1":
+                case "Multiple_1":
+                    break;
+                default:
+                    options.Add(ResolveEducationOption(name));
+                    break;
+            }
+        }
         return options;
     }
 

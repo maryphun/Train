@@ -29,6 +29,7 @@ public class ActionBoard : MonoBehaviour
     // Activate from button
     public void Activate()
     {
+        MenuAudio.PlayPanelChange(canvasGrp, true);
         canvasGrp.DOFade(1.0f, 0.25f);
         canvasGrp.blocksRaycasts = true;
         canvasGrp.interactable = true;
@@ -52,6 +53,7 @@ public class ActionBoard : MonoBehaviour
 
         if (!mouseInside)
         {
+            MenuAudio.PlayPanelChange(canvasGrp, false);
             Inactivate();
         }
     }

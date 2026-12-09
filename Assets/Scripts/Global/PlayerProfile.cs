@@ -10,6 +10,8 @@ public sealed class AvailableBattlerRecord
 
 public static partial class PlayerProfile
 {
+    public const int DailyMaxEnergy = 4;
+
     public static event System.Action<int> BattlePointChanged;
     public static event System.Action MoneyChanged;
     public static event System.Action ResearchPointChanged;
@@ -17,7 +19,10 @@ public static partial class PlayerProfile
     public static event System.Action DateChanged;
     public static event System.Action ClockChanged;
     public static event System.Action TokaBodyChanged;
+    public static event System.Action MassageOptionsChanged;
     public static event System.Action<string, long> CharacterStatChanged;
+    /// <summary>Refreshes totals after a live stat change, profile load, or new game.</summary>
+    public static event System.Action CharacterStatsUpdated;
 
     // Data that need to be saved
     static int currentDate;
@@ -31,16 +36,28 @@ public static partial class PlayerProfile
     static int mental;
     static int physical;
     static int sexual;
-    static int technical;
     static Sprite tokaCurrentBody;
     static List<int> tokaAvailableBody = new List<int>();
     static List<EducateOptionData> availableEducationOption = new List<EducateOptionData>();
+    static List<string> unlockedMassageOptionIds = new List<string>();
     static public List<AvailableBattlerRecord> AvailableBattlerData { get; } = new List<AvailableBattlerRecord>();
     static bool[] isTutorialTriggered = new bool[(int)Tutorials.maxCount];
 
     static TokaBodyList tokabodylist;
 
     public static IReadOnlyList<int> TokaAvailableBody => tokaAvailableBody;
+
+    public static bool IsMassageOptionUnlocked(string optionId) => unlockedMassageOptionIds.Contains(optionId);
+
+    public static bool UnlockMassageOption(string optionId)
+    {
+        if (string.IsNullOrWhiteSpace(optionId) || IsMassageOptionUnlocked(optionId))
+            return false;
+
+        unlockedMassageOptionIds.Add(optionId);
+        MassageOptionsChanged?.Invoke();
+        return true;
+    }
 
     /// <summary>Checks ownership in the current profile, independently of energy or time of day.</summary>
     public static bool HasAvailableEducateOption(EducateOptionData option)
@@ -169,12 +186,6 @@ public static partial class PlayerProfile
         set => SetCharacterStat(ref sexual, value, "Common.Sexual");
     }
 
-    public static int Technical
-    {
-        get => technical;
-        set => SetCharacterStat(ref technical, value, "Common.Technical");
-    }
-
     private static void SetCharacterStat(ref int stat, int value, string labelId)
     {
         long delta = (long)value - stat;
@@ -183,6 +194,7 @@ public static partial class PlayerProfile
 
         stat = value;
         CharacterStatChanged?.Invoke(labelId, delta);
+        CharacterStatsUpdated?.Invoke();
     }
 
     static public Sprite TokaCurrentBody
@@ -223,14 +235,16 @@ public static partial class PlayerProfile
         mental = 0;
         physical = 0;
         sexual = 0;
-        technical = 0;
+        unlockedMassageOptionIds.Clear();
         BattlePoint = 0;
-        Energy = 4;
+        Energy = DailyMaxEnergy;
         AvailableBattlerData.Clear();
         isTutorialTriggered = new bool[(int)Tutorials.maxCount];
         tokaAvailableBody = CreateDefaultAvailableBodies();
         TokaCurrentBody = tokabodylist != null ? tokabodylist.defaultSprite : null;
         availableEducationOption = CreateDefaultAvailableEducateOption();
+        CharacterStatsUpdated?.Invoke();
+        MassageOptionsChanged?.Invoke();
     }
 
     // Shared by new-game initialization and saves that predate available-body tracking.
@@ -251,18 +265,19 @@ public static partial class PlayerProfile
     // These names are also stored in saves; keep the corresponding asset names stable.
     internal static List<string> CreateDefaultAvailableEducateOptionNames() => new List<string>
     {
-        "Bareness_1",
+        "Anal_1",
         "Boobs_1",
         "Chinkobi_1",
+        "Depravity_1",
         "Evil_1",
         "Excretion_1",
-        "Hip_1",
         "Immoral_1",
-        "Loyal_1",
         "Mazo_1",
         "Mouth_1",
-        "Multiple_1",
         "Pussy_1",
-        "Worship_1"
+        "Rest",
+        "Sentouin_1",
+        "Shame_1",
+        "Vile_1"
     };
 }

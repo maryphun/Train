@@ -8,7 +8,9 @@ The first opening shows **EducateTutorial** with Tutorial.Teach-1 through Tutori
 before allowing education input. Subsequent openings skip it after completion is recorded.
 See `Docs/EducateTutorial.md` for the copied scene UI, shared presentation and saved flag.
 
-1. Open the Educate Panel and select a category/available option.
+1. Open the Educate Panel and select a category. If exactly one action is selectable, the category
+   click queues it directly. The picker remains available for categories with multiple selectable
+   actions or none unlocked.
 2. Each option click appends it to the next empty action slot, up to four. Repeats are allowed.
    Selection and cancellation do not spend energy or show CGs.
 3. Filled slots use **EducateButton_0** and the selected option button's displayed text (not its icon).
@@ -18,7 +20,8 @@ See `Docs/EducateTutorial.md` for the copied scene UI, shared presentation and s
    the entire cost before starting; insufficient energy shows the existing popup and retains
    the queue without spending anything.
 5. On success, queue editing, category changes and repeated execution are locked. Each action
-   deducts its own cost at its start and plays its CG/dialogue before moving to the next.
+   applies its configured profile changes and deducts its own cost at its start, then plays
+   its CG/dialogue before moving to the next.
 6. After the fourth CG has finished fading out, the Educate Panel closes and the queue clears.
 7. Once the panel's closing fade finishes, **Tutorial.Goingout-1 through Tutorial.Goingout-7**
    play using the MainMenu tutorial presentation, unless the profile has already completed them.
@@ -27,9 +30,18 @@ See `Docs/EducateTutorial.md` for the copied scene UI, shared presentation and s
 
 The existing CG timing is retained: three seconds of presentation, one-second text reveal,
 and half-second fades. Execution now **awaits the outgoing half-second fade** so the next
-action cannot overwrite a still-fading image. No new action effects, clock advancement or
-availability-time rules are added. The existing explicit disabling of education options 2/3
-remains unchanged.
+action cannot overwrite a still-fading image.
+
+## Configure profile changes
+
+Select an asset in `Assets/Resources/EducateOptionData` and open **Effects** under
+**Profile Changes Per Use** in its Inspector. The fields cover Monstrification Progress,
+Mental, Physical, Sexual, Money, Battle Points and Research Points.
+
+Values are changes per use. For example, **Mental = 5** adds 5 and **Money = -100**
+subtracts 100. Zero leaves the value alone. Each repeat in the queue applies its own change
+when it starts. Selection, cancellation and CG preview have no profile effects. The updated
+values are stored through the existing profile save fields.
 
 ## References and Inspector wiring
 

@@ -107,6 +107,21 @@ public class AudioManager : MonoBehaviour
         return;
     }
 
+    public void StopMusic(string bgmname)
+    {
+        StopMatchingClip(musicSource, bgmname);
+        StopMatchingClip(musicSource2, bgmname);
+    }
+
+    private static void StopMatchingClip(AudioSource source, string bgmname)
+    {
+        if (source == null || source.clip == null || source.clip.name != bgmname)
+            return;
+
+        source.Stop();
+        source.clip = null;
+    }
+
     public void PlayMusicWithFade(string bgmname, float transitionTime)
     {
         // Determine which music source is active
@@ -197,8 +212,11 @@ public class AudioManager : MonoBehaviour
         source.Stop();
     }
 
-    public AudioSource PlaySFX(string clipname)
+    public AudioSource PlaySFX(string clipname) => PlaySFX(clipname, out _);
+
+    public AudioSource PlaySFX(string clipname, out float duration)
     {
+        duration = 0f;
         if (string.IsNullOrEmpty(clipname)) return sfxSource;
 
         AudioClip clipToPlay = NameToSEClip(clipname);
@@ -206,6 +224,7 @@ public class AudioManager : MonoBehaviour
         if (clipToPlay != null)
         {
             sfxSource.PlayOneShot(clipToPlay, masterVolumeSE);
+            duration = clipToPlay.length;
         }
 
         return sfxSource;

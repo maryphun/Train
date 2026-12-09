@@ -1,4 +1,5 @@
 using DG.Tweening;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -8,6 +9,8 @@ using Assets.SimpleLocalization.Scripts;
 
 public class TitleManager : MonoBehaviour
 {
+    private const string TitleBgmName = "Title";
+
     [SerializeField] CanvasGroup title;
     [SerializeField] CanvasGroup VFXs;
     [SerializeField] Transform character_Mask;
@@ -19,8 +22,20 @@ public class TitleManager : MonoBehaviour
     [SerializeField] private Sprite spritePunch;
     [SerializeField] private Sprite spriteKick;
 
+    private AudioManager audioManager;
+    private bool isQuitting;
+
+    private void OnEnable()
+    {
+        if (audioManager != null)
+            audioManager.PlayMusic(TitleBgmName);
+    }
+
     private void Start()
     {
+        audioManager = AudioManager.Instance;
+        audioManager.PlayMusic(TitleBgmName);
+
         CanvasGroup shadow = character_Mask.GetComponent<CanvasGroup>();
         CanvasGroup chara = character.GetComponent<CanvasGroup>();
 
@@ -59,8 +74,18 @@ public class TitleManager : MonoBehaviour
         }); 
     }
 
+    private void OnDisable()
+    {
+        if (audioManager != null)
+            audioManager.StopMusic(TitleBgmName);
+    }
+
     public void OnClickStart()
     {
+        // play SE
+        AudioManager.Instance.PlaySFX("Menu_Start");
+        AudioManager.Instance.StopMusic(TitleBgmName);
+
         // init player profile
         PlayerProfile.Initialization();
 
@@ -93,6 +118,19 @@ public class TitleManager : MonoBehaviour
 
     public void OnClickQuit()
     {
+        if (isQuitting)
+            return;
+
+        isQuitting = true;
+        btnBackground.GetComponent<CanvasGroup>().interactable = false;
+        AudioManager.Instance.PlaySFX(MenuAudio.Click, out float duration);
+        StartCoroutine(QuitAfterClick(duration));
+    }
+
+    private IEnumerator QuitAfterClick(float duration)
+    {
+        if (duration > 0f)
+            yield return new WaitForSecondsRealtime(duration);
         Application.Quit();
     }
 
@@ -160,7 +198,7 @@ public class TitleManager : MonoBehaviour
                 new BattleSkill
                 {
                     id = "physical",
-                    displayName = "çUåÇ",
+                    displayName = "ÔøΩUÔøΩÔøΩ",
                     energyDamage = 25,
                     physicalDamage = 50
                 }

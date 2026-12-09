@@ -39,6 +39,7 @@ public class BattlerSelectionModal : MonoBehaviour
 
     public void OnClickHireButton()
     {
+        MenuAudio.Play(MenuAudio.Click);
         // enter battle
 
     }

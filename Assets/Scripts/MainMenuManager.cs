@@ -21,6 +21,7 @@ public class MainMenuManager : MonoBehaviour
     [SerializeField] EducatePanel educatePanel;
     [SerializeField] Image tokaBodyImage;
     [SerializeField] CanvasGroup dayChange;
+    [SerializeField] MorningConversation morningConversation;
     [SerializeField] TMPro.TMP_Text todayDate;
     [SerializeField] TMPro.TMP_Text endTodayBtnText;
     [SerializeField, Min(0.01f)] float dayChangeFadeDuration = 0.5f;
@@ -28,9 +29,11 @@ public class MainMenuManager : MonoBehaviour
 
     private Coroutine dayChangeRoutine;
     private Tween dayChangeTween;
+    private bool deferCalendarRefresh;
     private readonly List<Graphic> hiddenUIGraphics = new List<Graphic>();
     private Coroutine uiRestoreRoutine;
-    public bool IsUIHidden => uiRestoreRoutine != null;
+    public bool IsUIHidden { get; private set; }
+    internal bool IsApplyingEducationEffects => educatePanel != null && educatePanel.IsApplyingActionEffects;
 
     void OnEnable()
     {
@@ -54,6 +57,8 @@ public class MainMenuManager : MonoBehaviour
         PlayerProfile.EnergyChanged -= UpdateUI;
         PlayerProfile.TokaBodyChanged -= UpdateTokaBody;
         StopDayChange();
+        if (morningConversation != null)
+            morningConversation.Deactivate();
         ShowUI();
     }
 
@@ -68,20 +73,27 @@ public class MainMenuManager : MonoBehaviour
 
     public void UpdateUI()
     {
-        string calenderDate = PlayerProfile.CurrentDate.ToString();
+        if (!deferCalendarRefresh)
+            UpdateCalendarLabels();
+
         string currentClock = LocalizationManager.Localize("Calender." + PlayerProfile.CurrentClock.ToString());
         string money = PlayerProfile.Money.ToString("N0", System.Globalization.CultureInfo.InvariantCulture)
             + LocalizationManager.Localize("Common.MoneyUnit");
         int energyPoint = PlayerProfile.Energy;
 
-        date_label.text = calenderDate;
-        weekday_label.text = LocalizationManager.Localize("Calender." + GetWeekday(PlayerProfile.CurrentDate));
         clock_label.text = currentClock;
         money_label.text = money;
         energyGauge.UpdateEnergyGauge(energyPoint);
 
         // perform an autosave everytime there is a change in UI in the mainmenu
         SaveLoad.AutoSave();
+    }
+
+    private void UpdateCalendarLabels()
+    {
+        int day = PlayerProfile.CurrentDate;
+        date_label.text = day.ToString();
+        weekday_label.text = LocalizationManager.Localize("Calender." + GetWeekday(day));
     }
 
     /// <summary>Converts the game's day counter to a weekday: day 1 is Thursday.</summary>
@@ -111,7 +123,12 @@ public class MainMenuManager : MonoBehaviour
         }
 
         StopDayChange();
-        if (incraseDayCnt) PlayerProfile.CurrentDate++;
+        deferCalendarRefresh = true;
+        if (incraseDayCnt)
+        {
+            PlayerProfile.CurrentDate++;
+            PlayerProfile.Energy = PlayerProfile.DailyMaxEnergy;
+        }
         todayDate.text = "DAY " + PlayerProfile.CurrentDate;
         dayChange.gameObject.SetActive(true);
         dayChange.blocksRaycasts = true;
@@ -129,7 +146,7 @@ public class MainMenuManager : MonoBehaviour
     {
         // Check each frame as Energy can reach zero later than the Going Out tutorial.
         // Wait for existing playback/overlays so the last education CG is never interrupted.
-        if (uiRestoreRoutine != null || endDayTutorial == null || !endDayTutorial.CanStart
+        if (IsUIHidden || endDayTutorial == null || !endDayTutorial.CanStart
             || DialogueFlow.IsRunning || SceneTransitionManager.IsTransitioning || dayChangeRoutine != null
             || (tutorial != null && tutorial.IsRunning)
             || (goingOutTutorial != null && goingOutTutorial.IsRunning)
@@ -141,14 +158,14 @@ public class MainMenuManager : MonoBehaviour
 
     private IEnumerator ShowDayChange()
     {
-        bool isDay1 = PlayerProfile.CurrentDate == 1;
-        string dailyConversationNode = "Conversation_Day"
-            + PlayerProfile.CurrentDate.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        int day = PlayerProfile.CurrentDate;
         float duration = Mathf.Max(0.01f, dayChangeFadeDuration);
         dayChangeTween = dayChange.DOFade(1f, duration).SetUpdate(true);
         yield return dayChangeTween.WaitForCompletion();
         dayChangeTween = null;
-        // Refresh the button only once the opaque overlay covers it.
+        // Update the calendar and button while the overlay covers them.
+        deferCalendarRefresh = false;
+        UpdateCalendarLabels();
         UpdateEndTodayLabel();
 
         // Do not dismiss with the mouse press that opened the overlay.
@@ -160,27 +177,15 @@ public class MainMenuManager : MonoBehaviour
         yield return dayChangeTween.WaitForCompletion();
         dayChangeTween = null;
 
-        // Keep the overlay blocking until the existing scene-transition flow takes over.
+        // Keep the overlay blocking until MainMenu can take over the conversation.
         while (DialogueFlow.IsRunning || SceneTransitionManager.IsTransitioning)
             yield return null;
-        if (!DialogueFlow.Start(dailyConversationNode, "MainMenu",
-            nextNodeOnReturn: isDay1 ? "Tutorial_Teach" : null,
-            onCompleted: isDay1 ? CompleteDay1TeachingTutorial : (System.Action)null))
-            Debug.LogWarning($"Could not start daily conversation '{dailyConversationNode}'.", this);
 
+        if (morningConversation == null || !morningConversation.TryPlay(day))
+            Debug.LogWarning($"Could not start the MainMenu morning conversation for day {day}.", this);
         dayChange.blocksRaycasts = false;
         dayChange.interactable = false;
         dayChangeRoutine = null;
-    }
-
-    private static void CompleteDay1TeachingTutorial()
-    {
-        // The manager that started the conversation was unloaded; use the returned scene's instance.
-        MainMenuManager manager = FindFirstObjectByType<MainMenuManager>();
-        if (manager != null && manager.isActiveAndEnabled)
-            manager.OnDay1TeachingTutorialCompleted();
-        else
-            Debug.LogWarning("Day 1 teaching tutorial finished, but no active MainMenuManager was found.");
     }
 
     public void OnDay1TeachingTutorialCompleted()
@@ -188,7 +193,19 @@ public class MainMenuManager : MonoBehaviour
         // Add the next forced-tutorial step here. MainMenu is loaded and its return fade has finished.
         Debug.Log("Day 1 teaching tutorial completed. Edit OnDay1TeachingTutorialCompleted() for the next step.", this);
 
-        FindFirstObjectByType<EducatePanel>().DisplayUI(true, true);
+        OpenEducationPanel();
+    }
+
+    public void OpenEducationPanel()
+    {
+        if (educatePanel == null || !educatePanel.isActiveAndEnabled)
+        {
+            Debug.LogWarning("Assign an active Educate Panel to MainMenuManager.", this);
+            return;
+        }
+
+        if (!educatePanel.IsBusy)
+            educatePanel.DisplayUI(true);
     }
 
     private void StopDayChange()
@@ -198,6 +215,7 @@ public class MainMenuManager : MonoBehaviour
         dayChangeRoutine = null;
         dayChangeTween?.Kill();
         dayChangeTween = null;
+        deferCalendarRefresh = false;
         if (dayChange != null)
         {
             dayChange.alpha = 0f;
@@ -206,9 +224,28 @@ public class MainMenuManager : MonoBehaviour
         }
     }
 
+    // Keep the parameterless method for the existing Button On Click binding.
     public void HideUI()
     {
-        if (!isActiveAndEnabled || uiRestoreRoutine != null || background == null)
+        bool wasHidden = IsUIHidden;
+        HideUI(disableMouseRestore: false);
+        if (!wasHidden && IsUIHidden)
+            MenuAudio.Play(MenuAudio.Click);
+    }
+
+    public void HideUI(bool disableMouseRestore)
+    {
+        if (!isActiveAndEnabled)
+            return;
+
+        if (IsUIHidden)
+        {
+            if (disableMouseRestore)
+                StopClickRestore();
+            return;
+        }
+
+        if (background == null)
             return;
 
         Transform backgroundRoot = background.transform;
@@ -216,6 +253,7 @@ public class MainMenuManager : MonoBehaviour
         if (canvasRoot == null)
             return;
 
+        IsUIHidden = true;
         // Toggle graphics so panels keep their state and the artwork keeps animating.
         foreach (Transform child in canvasRoot)
         {
@@ -236,7 +274,8 @@ public class MainMenuManager : MonoBehaviour
         if (eventSystem != null)
             eventSystem.SetSelectedGameObject(null);
 
-        uiRestoreRoutine = StartCoroutine(WaitForRestoreClick());
+        if (!disableMouseRestore)
+            uiRestoreRoutine = StartCoroutine(WaitForRestoreClick());
 
         IEnumerator WaitForRestoreClick()
         {
@@ -255,17 +294,23 @@ public class MainMenuManager : MonoBehaviour
 
     public void ShowUI()
     {
-        if (uiRestoreRoutine != null)
-        {
-            StopCoroutine(uiRestoreRoutine);
-            uiRestoreRoutine = null;
-        }
-
+        StopClickRestore();
         foreach (Graphic graphic in hiddenUIGraphics)
         {
             if (graphic != null)
                 graphic.enabled = true;
         }
         hiddenUIGraphics.Clear();
+        IsUIHidden = false;
     }
+
+    private void StopClickRestore()
+    {
+        if (uiRestoreRoutine == null)
+            return;
+
+        StopCoroutine(uiRestoreRoutine);
+        uiRestoreRoutine = null;
+    }
+
 }

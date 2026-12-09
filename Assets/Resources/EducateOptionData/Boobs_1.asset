@@ -12,10 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ef92b0100554285afdec5cc51b6a8e7, type: 3}
   m_Name: Boobs_1
   m_EditorClassIdentifier: Assembly-CSharp::EducateOptionData
-  energyCost: 1
+  energyCost: 0
   icon: {fileID: 21300000, guid: 59aaedc622cf43fc90838da6988aa78c, type: 3}
   image: {fileID: 9032885968564701125, guid: 7c2247f1ed759e94eaeeda5d4e44acf4, type: 3}
   nameID: Educate.Boobs_Name_1
   descriptionID: Educate.Boobs_Description_1
   dialogueID: Educate.Boobs_Dialog_1
-  availableDayTime: 00000000010000000200000003000000
+  effects:
+    monstrificationProgress: 0
+    mental: 0
+    physical: 2
+    sexual: 4
+    money: 0
+    battlePoints: 0
+    researchPoints: 0

@@ -12,10 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ef92b0100554285afdec5cc51b6a8e7, type: 3}
   m_Name: Excretion_1
   m_EditorClassIdentifier: Assembly-CSharp::EducateOptionData
-  energyCost: 1
+  energyCost: 0
   icon: {fileID: 21300000, guid: f402e26194e848e3aca5329c1d8e4b54, type: 3}
   image: {fileID: 2160866471879139152, guid: 9195bfd57b0e522499b942cc0acbde4b, type: 3}
   nameID: Educate.Excretion_Name_1
   descriptionID: Educate.Excretion_Description_1
   dialogueID: Educate.Excretion_Dialog_1
-  availableDayTime: 00000000010000000200000003000000
+  effects:
+    monstrificationProgress: 2
+    mental: 0
+    physical: 0
+    sexual: 5
+    money: 0
+    battlePoints: 0
+    researchPoints: 0

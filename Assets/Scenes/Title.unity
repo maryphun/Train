@@ -176,7 +176,7 @@ MonoBehaviour:
   - {fileID: 1678311812}
   - {fileID: 600896459}
   - {fileID: 767764175}
-  - {fileID: 1197332476}
+  autoSaveSlot: {fileID: 1197332476}
   isSavePanel: 0
 --- !u!225 &100936569
 CanvasGroup:
@@ -1321,6 +1321,7 @@ GameObject:
   - component: {fileID: 600896461}
   - component: {fileID: 600896460}
   - component: {fileID: 600896459}
+  - component: {fileID: 9301000006}
   m_Layer: 5
   m_Name: 'Slot [2]'
   m_TagString: Untagged
@@ -1787,6 +1788,7 @@ GameObject:
   - component: {fileID: 767764177}
   - component: {fileID: 767764176}
   - component: {fileID: 767764175}
+  - component: {fileID: 9301000007}
   m_Layer: 5
   m_Name: 'Slot [3]'
   m_TagString: Untagged
@@ -2885,6 +2887,7 @@ GameObject:
   - component: {fileID: 1197332477}
   - component: {fileID: 1197332476}
   - component: {fileID: 1197332475}
+  - component: {fileID: 9301000000}
   m_Layer: 5
   m_Name: 'Slot [4]'
   m_TagString: Untagged
@@ -3651,6 +3654,7 @@ GameObject:
   - component: {fileID: 1380311338}
   - component: {fileID: 1380311337}
   - component: {fileID: 1380311336}
+  - component: {fileID: 9301000001}
   m_Layer: 5
   m_Name: Button (Exit)
   m_TagString: Untagged
@@ -3936,6 +3940,7 @@ GameObject:
   - component: {fileID: 1422480969}
   - component: {fileID: 1422480968}
   - component: {fileID: 1422480971}
+  - component: {fileID: 9301000002}
   m_Layer: 5
   m_Name: Start Game
   m_TagString: Untagged
@@ -4938,6 +4943,7 @@ GameObject:
   - component: {fileID: 1678311814}
   - component: {fileID: 1678311813}
   - component: {fileID: 1678311812}
+  - component: {fileID: 9301000003}
   m_Layer: 5
   m_Name: 'Slot [1]'
   m_TagString: Untagged
@@ -6126,6 +6132,7 @@ GameObject:
   - component: {fileID: 2096798899}
   - component: {fileID: 2096798898}
   - component: {fileID: 2096798901}
+  - component: {fileID: 9301000004}
   m_Layer: 5
   m_Name: Load
   m_TagString: Untagged
@@ -6287,6 +6294,7 @@ GameObject:
   - component: {fileID: 2104056046}
   - component: {fileID: 2104056045}
   - component: {fileID: 2104056048}
+  - component: {fileID: 9301000005}
   m_Layer: 5
   m_Name: Quit
   m_TagString: Untagged
@@ -6498,6 +6506,110 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2122025575}
   m_CullTransparentMesh: 1
+--- !u!114 &9301000000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1197332473}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e91c542eb8d3459f830e20501e749a55, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverSound
+  clipName: Menu_Digital
+--- !u!114 &9301000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1380311334}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e91c542eb8d3459f830e20501e749a55, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverSound
+  clipName: Menu_Digital
+--- !u!114 &9301000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1422480966}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e91c542eb8d3459f830e20501e749a55, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverSound
+  clipName: Menu_Digital
+--- !u!114 &9301000003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1678311810}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e91c542eb8d3459f830e20501e749a55, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverSound
+  clipName: Menu_Digital
+--- !u!114 &9301000004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2096798896}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e91c542eb8d3459f830e20501e749a55, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverSound
+  clipName: Menu_Digital
+--- !u!114 &9301000005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2104056043}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e91c542eb8d3459f830e20501e749a55, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverSound
+  clipName: Menu_Digital
+--- !u!114 &9301000006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 600896457}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e91c542eb8d3459f830e20501e749a55, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverSound
+  clipName: Menu_Digital
+--- !u!114 &9301000007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 767764173}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e91c542eb8d3459f830e20501e749a55, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverSound
+  clipName: Menu_Digital
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

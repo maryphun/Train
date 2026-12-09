@@ -75,10 +75,10 @@ between those Nodes. The existing SceneTransitionManager covers a fresh Dialogue
 with its full-screen black fade and blocks input throughout. Playback waits for that scene's
 startup and entry fade, and uses its newly loaded runner with the same YarnProject.
 
-`returnBetweenNodes` defaults **true**, preserving other callers. In particular, Day 1 still
-returns to MainMenu between Conversation_Day1 and Tutorial_Teach, as separately confirmed.
-MainMenuManager starts its existing on-screen tutorial only after the final dialogue/return
-flow finishes; a completed profile tutorial flag still skips it normally.
+`returnBetweenNodes` defaults **true**, preserving other callers. The morning conversation
+described below now starts directly in MainMenu. MainMenuManager starts its existing on-screen
+tutorial only after the final dialogue/return flow finishes; a completed profile tutorial flag
+still skips it normally.
 
 Verification: 130 headless checks against production DialogueFlow and the actual MainMenu startup
 gate pass, including existing entry/setup behavior, chained playback, cancellation, missing Nodes,
@@ -88,50 +88,33 @@ Runtime/Editor and non-Editor compilation pass. Live Play Mode remains unverifie
 
 ## Daily conversation after the day-change overlay
 
-`MainMenuManager.StartNewDay(false)` displays the current day without incrementing it;
-`StartNewDay(true)` increments it first. After the overlay fades in, the player dismisses
-it with a mouse click. Once its fade-out completes, the manager calls
-`DialogueFlow.Start("Conversation_Day" + day, "MainMenu")`, using the same day that was
-shown in `DAY {day}`. Thus day 1 plays **Conversation_Day1**, day 2 plays **Conversation_Day2**, etc.
+`MainMenuManager.StartNewDay(false)` displays the current day without incrementing it.
+`StartNewDay(true)` increments it first. The day overlay waits for a click, fades out and hands
+the displayed day to `MorningConversation.TryPlay(day)`. The conversation stays in MainMenu.
+It uses the authored dialogue box, character, background, and button template. It hides the HUD
+while the conversation is active and restores it on close or cancellation.
 
-The existing DialogueFlow/SceneTransitionManager handles smooth scene entry, waiting for
-scene startup before playback, and fading back to MainMenu after the conversation finishes.
-The overlay keeps blocking input until the transition request is accepted (or fails with a
-warning). Existing dialogue/scene transitions are allowed to finish before requesting it;
-disabling the manager cancels an outstanding overlay/handoff, not an already accepted flow.
-Returning to MainMenu does not replay the conversation automatically: this is attached only
-to explicit StartNewDay calls. No other new-day clock/energy/reset rules were added.
+`MorningConversation` reads plain text from `Assets/Dialogues/MorningConversationText.txt`.
+The editor refreshes that asset when `GeneratedDialogue.yarn` imports. Morning playback uses
+the text blocks named `Conversation_Day1`, `Conversation_Day2`, and so on. It runs independently
+of Yarn Runner, so Yarn commands do not execute in this UI. Click to finish revealing a line,
+then click again to advance once the line is fully visible.
+
+At the end of a block, each available `_A`, `_B`, or `_C` child creates a button using that
+child's first spoken line. Selecting the button plays that child and shows its own choices
+if present. Standalone sections without one of these links, such as `Conversation_Day7_2`, are
+not automatically selected. Days without an authored block return control to MainMenu.
 
 ### Day 1 forced teaching sequence and editable hook
 
 Only day 1 adds the following sequence:
 
-`Conversation_Day1 → MainMenu → Tutorial_Teach → MainMenu → OnDay1TeachingTutorialCompleted()`
+`Conversation_Day1 in MainMenu → Tutorial_Teach → MainMenu → OnDay1TeachingTutorialCompleted()`
 
-Both MainMenu returns use the existing smooth fades. The hook runs **once after Tutorial_Teach
-finishes successfully and the final MainMenu return fade has completed**. It resolves the newly
-loaded active MainMenuManager, rather than retaining the unloaded manager that opened the day.
-Edit **`OnDay1TeachingTutorialCompleted()` in `Assets/Scripts/MainMenuManager.cs`** to implement
-the next forced-tutorial step. Its initial body only logs completion. No MainMenuEditor.cs is
-created, and no further day-wide action restrictions or save flags are invented.
-
-Other days remain single daily conversations and do not invoke this hook. Both Day 1 Nodes are
-validated before the first playback. Cancellation, interrupted/failed dialogue, failed scene
-returns, and abandoned setup do not invoke the completion hook.
-
-The reusable DialogueFlow.Start/Setup APIs now also accept optional **`Action onCompleted`**.
-For a two-Node `nextNodeOnReturn` chain, it runs after the final return only, with flow ownership
-already released, so your hook can start or prepare the next tutorial. Callback exceptions are
-logged; no callback is saved across a game restart.
-
-The current generated Yarn contains **Conversation_Day1**. Add/import matching exact Nodes
-for later days before using them; no fallback or alternate conversation selection is added.
-The scene's dayChange and todayDate references must be assigned as described in the day-change setup.
-
-Verification: 62 headless checks against the production MainMenuManager and 114
-DialogueFlow/continuation checks pass, including success-only completion and hook lifecycle.
-Both runtime and Editor source assemblies compile;
-live Unity Play Mode playback remains unverified.
+The teaching scenario still uses `DialogueFlow` and runs only after successful Day 1 morning
+playback. The hook runs once after teaching finishes successfully and its MainMenu return fade
+completes. `OnDay1TeachingTutorialCompleted()` remains in `MainMenuManager.cs` and opens the
+education panel.
 
 ## Import updated creator content manually
 

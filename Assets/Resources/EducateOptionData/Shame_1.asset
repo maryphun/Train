@@ -10,12 +10,19 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6ef92b0100554285afdec5cc51b6a8e7, type: 3}
-  m_Name: Bareness_1
+  m_Name: Shame_1
   m_EditorClassIdentifier: Assembly-CSharp::EducateOptionData
-  energyCost: 1
+  energyCost: 0
   icon: {fileID: 21300000, guid: f8bcce3581134059b60af3f8a2e80080, type: 3}
   image: {fileID: 8596867102895428834, guid: d43426f55e2deb54889f44cee15887c1, type: 3}
-  nameID: 
-  descriptionID: 
-  dialogueID: 
-  availableDayTime: 00000000010000000200000003000000
+  nameID: Educate.Shame_Name_1
+  descriptionID: Educate.Shame_Description_1
+  dialogueID: Educate.Shame_Dialog_1
+  effects:
+    monstrificationProgress: 0
+    mental: 5
+    physical: 0
+    sexual: 0
+    money: 0
+    battlePoints: 0
+    researchPoints: 20

@@ -18,7 +18,11 @@ public class SaveSlot : MonoBehaviour
         this.isSaveBtn = isSaveBtn;
         this.slotID = slotID;
 
-        if (SaveLoad.Exists(slotID))
+        bool hasSave = SaveLoad.Exists(slotID);
+        if (!isSaveBtn && btn != null)
+            btn.interactable = hasSave;
+
+        if (hasSave)
         {
             isEmptyLabel.SetActive(false);
 
@@ -38,9 +42,7 @@ public class SaveSlot : MonoBehaviour
             {
                 Debug.LogWarning(error);
             }
-
-            if (!isSaveBtn) btn.interactable = true;
-        }        
+        }
         else
         {
             isEmptyLabel.SetActive(true);
@@ -48,8 +50,6 @@ public class SaveSlot : MonoBehaviour
             irl_date.gameObject.SetActive(false);
             irl_time.gameObject.SetActive(false);
             ingame_date.gameObject.SetActive(false);
-
-            if (!isSaveBtn) btn.interactable = false;
         }
     }
 
@@ -57,13 +57,22 @@ public class SaveSlot : MonoBehaviour
     {
         if (isSaveBtn)
         {
-            SaveLoad.Save(slotID);
+            MenuAudio.Play(SaveLoad.Save(slotID) ? MenuAudio.Click : MenuAudio.Error);
             Init(slotID, isSaveBtn);
+            return;
         }
-        else
+
+        if (SceneTransitionManager.IsTransitioning)
+            return;
+        if (!SaveLoad.Load(slotID))
         {
-            SceneTransitionManager.Restart();
-            SaveLoad.Load(slotID);
+            MenuAudio.Play(MenuAudio.Error);
+            return;
         }
+
+        bool transitionStarted = gameObject.scene.name == "Title"
+            ? SceneTransitionManager.Load("MainMenu")
+            : SceneTransitionManager.Restart();
+        MenuAudio.Play(transitionStarted ? MenuAudio.Click : MenuAudio.Error);
     }
 }

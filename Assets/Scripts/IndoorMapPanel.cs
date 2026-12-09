@@ -8,6 +8,7 @@ public class IndoorMapPanel : MonoBehaviour
 
     public void DisplayUI(bool display)
     {
+        MenuAudio.PlayPanelChange(canvasGrp, display);
         canvasGrp.DOKill();
         canvasGrp.interactable = display;
         canvasGrp.blocksRaycasts = display;

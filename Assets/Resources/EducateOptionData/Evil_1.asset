@@ -12,10 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ef92b0100554285afdec5cc51b6a8e7, type: 3}
   m_Name: Evil_1
   m_EditorClassIdentifier: Assembly-CSharp::EducateOptionData
-  energyCost: 1
+  energyCost: 0
   icon: {fileID: 21300000, guid: ed36f29e53ff4a67834f113c32004494, type: 3}
   image: {fileID: -6384617116629034964, guid: 8e99c13127393a346a8c70dc8c8a3846, type: 3}
   nameID: Educate.Evil_Name_1
   descriptionID: Educate.Evil_Description_1
   dialogueID: Educate.Evil_Dialog_1
-  availableDayTime: 00000000010000000200000003000000
+  effects:
+    monstrificationProgress: 1
+    mental: 4
+    physical: 0
+    sexual: 0
+    money: 0
+    battlePoints: 0
+    researchPoints: 0

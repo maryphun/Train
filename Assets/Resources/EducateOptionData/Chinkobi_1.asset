@@ -12,10 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ef92b0100554285afdec5cc51b6a8e7, type: 3}
   m_Name: Chinkobi_1
   m_EditorClassIdentifier: Assembly-CSharp::EducateOptionData
-  energyCost: 1
+  energyCost: 0
   icon: {fileID: 21300000, guid: bec901ce70e94a30bc4c81624ac1beb1, type: 3}
   image: {fileID: -1648972219722663825, guid: c066fd1780c11fd4d9cb03d5c46eafd1, type: 3}
   nameID: Educate.Chinkobi_Name_1
   descriptionID: Educate.Chinkobi_Description_1
   dialogueID: Educate.Chinkobi_Dialog_1
-  availableDayTime: 00000000010000000200000003000000
+  effects:
+    monstrificationProgress: 0
+    mental: 0
+    physical: 0
+    sexual: 1
+    money: 0
+    battlePoints: 0
+    researchPoints: 0

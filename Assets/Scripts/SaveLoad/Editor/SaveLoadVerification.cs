@@ -41,7 +41,7 @@ public static class SaveLoadVerification
             SaveLoad.SaveDirectory = testDirectory;
             Verify();
             string result = "PASS: round-trip, character stats, slot isolation, metadata, backups, edited JSON, missing-field defaults, "
-                + "copy isolation, available bodies, education options, tutorial compatibility, new-game reset, invalid slot, missing file, malformed JSON, future schema, "
+                + "copy isolation, available bodies, education and massage options, tutorial compatibility, new-game reset, invalid slot, missing file, malformed JSON, future schema, "
                 + "missing body sprite, and failed-write preservation. " + DateTime.UtcNow.ToString("O");
             File.WriteAllText(ResultPath, result);
             Debug.Log(result);
@@ -87,7 +87,8 @@ public static class SaveLoadVerification
         PlayerProfile.Mental = 22;
         PlayerProfile.Physical = 33;
         PlayerProfile.Sexual = 44;
-        PlayerProfile.Technical = 55;
+        Check(PlayerProfile.UnlockMassageOption("verify-massage") && !PlayerProfile.UnlockMassageOption("verify-massage")
+            && !PlayerProfile.UnlockMassageOption(" "), "Massage unlocks did not reject duplicate or blank IDs.");
         string expectedProfile = Snapshot();
 
         // Neither capture nor apply may share mutable collections with the running profile.
@@ -100,6 +101,7 @@ public static class SaveLoadVerification
         captured.TechUnlockStatus[0] = false;
         captured.IsTutorialTriggered[(int)Tutorials.MainMenu] = false;
         captured.TokaAvailableBody.Clear();
+        captured.UnlockedMassageOptionIds.Clear();
         Check(Snapshot() == expectedProfile, "Profile snapshots share mutable data.");
 
         Check(SaveLoad.Save(0), SaveLoad.LastError);
@@ -109,9 +111,11 @@ public static class SaveLoadVerification
         Check(saved.SchemaVersion == SaveData.CurrentSchemaVersion, "Schema version was not recorded.");
         Check(saved.PlayerProfile.Energy == 3, "Energy was not saved.");
         Check(saved.PlayerProfile.MonstrificationProgress == 11 && saved.PlayerProfile.Mental == 22
-            && saved.PlayerProfile.Physical == 33 && saved.PlayerProfile.Sexual == 44
-            && saved.PlayerProfile.Technical == 55, "Character stats were not saved to their respective fields.");
+            && saved.PlayerProfile.Physical == 33 && saved.PlayerProfile.Sexual == 44,
+            "Character stats were not saved to their respective fields.");
         Check(saved.PlayerProfile.IsTutorialTriggered[(int)Tutorials.MainMenu], "Tutorial flags were not saved.");
+        Check(saved.PlayerProfile.UnlockedMassageOptionIds.Count == 1
+            && saved.PlayerProfile.UnlockedMassageOptionIds[0] == "verify-massage", "Massage unlock ID was not saved.");
         Check(saved.PlayerProfile.TokaAvailableBody.Count == 2
             && saved.PlayerProfile.TokaAvailableBody[0] == 3 && saved.PlayerProfile.TokaAvailableBody[1] == 0,
             "Available body IDs or their order were not saved.");
@@ -125,14 +129,16 @@ public static class SaveLoadVerification
         try
         {
             PlayerProfile.Initialization();
-            CheckCharacterStats(0, 0, 0, 0, 0, "New game retained character stats.");
+            CheckCharacterStats(0, 0, 0, 0, "New game retained character stats.");
+            Check(!PlayerProfile.IsMassageOptionUnlocked("verify-massage"), "New game retained earned massage unlocks.");
             Check(PlayerProfile.BattlePoint == 0 && PlayerProfile.Energy == 4 && energyNotifications == 1,
                 "New game retained battle points or Energy, or did not notify Energy subscribers.");
             Check(Array.TrueForAll(PlayerProfile.CaptureSaveData().IsTutorialTriggered, flag => !flag),
                 "New game retained tutorial flags.");
             CheckAvailableBodies(new System.Collections.Generic.List<int> { 0, 2, 3 }, "New-game body defaults were not restored.");
             Check(SaveLoad.Load(0), SaveLoad.LastError);
-            CheckCharacterStats(11, 22, 33, 44, 55, "Character stats did not round-trip.");
+            CheckCharacterStats(11, 22, 33, 44, "Character stats did not round-trip.");
+            Check(PlayerProfile.IsMassageOptionUnlocked("verify-massage"), "Massage unlock did not round-trip.");
             Check(Snapshot() == expectedProfile && energyNotifications == 2,
                 "Profile did not round-trip or loading did not notify Energy subscribers.");
         }
@@ -159,17 +165,23 @@ public static class SaveLoadVerification
         edited["PlayerProfile"]["Money"] = -123;
         edited["PlayerProfile"]["ResearchPoint"] = 1000000;
         edited["PlayerProfile"]["Energy"] = -5;
+        edited["PlayerProfile"]["Mental"] = 123;
+        // Older saves still contain the retired field.
         edited["PlayerProfile"]["Technical"] = 123;
         File.WriteAllText(slot, edited.ToString());
         Check(SaveLoad.Load(0) && PlayerProfile.Money == -123 && PlayerProfile.ResearchPoint == 1000000
-            && PlayerProfile.Energy == -5 && PlayerProfile.Technical == 123,
+            && PlayerProfile.Energy == -5 && PlayerProfile.Mental == 123,
             "Hand-edited values were rejected or clamped.");
+        Check(SaveLoad.Save(0), SaveLoad.LastError);
+        Check(JObject.Parse(File.ReadAllText(slot))["PlayerProfile"]["Technical"] == null,
+            "The retired Technical stat was written back to a new save.");
 
         // Simulates an older save missing fields added later.
         File.WriteAllText(slot, "{\"SchemaVersion\":1,\"PlayerProfile\":{\"Money\":42,\"TechUnlockStatus\":[true]}}");
         Check(SaveLoad.Load(0), SaveLoad.LastError);
         PlayerProfileSaveData defaults = PlayerProfile.CaptureSaveData();
-        CheckCharacterStats(0, 0, 0, 0, 0, "Older saves did not default missing character stats to zero.");
+        CheckCharacterStats(0, 0, 0, 0, "Older saves did not default missing character stats to zero.");
+        Check(defaults.UnlockedMassageOptionIds.Count == 0, "Older saves inherited the previous profile's massage unlocks.");
         Check(defaults.Money == 42 && defaults.BattlePoint == 0 && defaults.ResearchPoint == 0
             && defaults.Energy == 0
             && defaults.IsTutorialTriggered.Length == (int)Tutorials.maxCount
@@ -210,28 +222,42 @@ public static class SaveLoadVerification
 
     private static void VerifyEducationOptions(string slot)
     {
-        const string starters = "Bareness_1,Boobs_1,Chinkobi_1,Evil_1,Excretion_1,Hip_1,Immoral_1,Loyal_1,Mazo_1,Mouth_1,Multiple_1,Pussy_1,Worship_1";
+        const string starters = "Anal_1,Boobs_1,Chinkobi_1,Depravity_1,Evil_1,Excretion_1,Immoral_1,Mazo_1,Mouth_1,Pussy_1,Rest,Sentouin_1,Shame_1,Vile_1";
         PlayerProfile.Initialization();
         Check(string.Join(",", PlayerProfile.CaptureSaveData().AvailableEducationOption) == starters,
-            "New game did not restore the fixed 13 education options.");
+            "New game did not restore the fixed 14 education options.");
 
         PlayerProfileSaveData profile = PlayerProfile.CaptureSaveData();
-        profile.AvailableEducationOption = new System.Collections.Generic.List<string> { "Worship_1", "Bareness_1" };
+        profile.AvailableEducationOption = new System.Collections.Generic.List<string> { "Depravity_1", "Shame_1" };
         PlayerProfile.ApplySaveData(profile);
         profile.AvailableEducationOption.Clear();
         PlayerProfileSaveData captured = PlayerProfile.CaptureSaveData();
         captured.AvailableEducationOption.Clear();
-        Check(string.Join(",", PlayerProfile.CaptureSaveData().AvailableEducationOption) == "Worship_1,Bareness_1",
+        Check(string.Join(",", PlayerProfile.CaptureSaveData().AvailableEducationOption) == "Depravity_1,Shame_1",
             "Education option snapshots share a mutable list with the profile.");
         Check(SaveLoad.Save(0), SaveLoad.LastError);
         JToken names = JObject.Parse(File.ReadAllText(slot))["PlayerProfile"]["AvailableEducationOption"];
         Check(names is JArray array && array.Count == 2
-            && names[0].Type == JTokenType.String && names[0].Value<string>() == "Worship_1"
-            && names[1].Value<string>() == "Bareness_1", "Education options were not saved as ordered asset names.");
+            && names[0].Type == JTokenType.String && names[0].Value<string>() == "Depravity_1"
+            && names[1].Value<string>() == "Shame_1", "Education options were not saved as ordered asset names.");
         PlayerProfile.Initialization();
         Check(SaveLoad.Load(0), SaveLoad.LastError);
-        Check(string.Join(",", PlayerProfile.CaptureSaveData().AvailableEducationOption) == "Worship_1,Bareness_1",
+        Check(string.Join(",", PlayerProfile.CaptureSaveData().AvailableEducationOption) == "Depravity_1,Shame_1",
             "Loading education options appended starters or changed the saved order.");
+
+        foreach (string previousName in new[] { "Worship_1", "Depravity" })
+        {
+            string legacyJson = "{\"SchemaVersion\":1,\"PlayerProfile\":{\"Money\":321,\"AvailableEducationOption\":"
+                + "[\"" + previousName + "\",\"Hip_1\",\"Loyal_1\",\"Multiple_1\",\"Bareness_1\"]}}";
+            File.WriteAllText(slot, legacyJson);
+            Check(SaveLoad.Load(0), SaveLoad.LastError);
+            Check(PlayerProfile.Money == 321 && string.Join(",", PlayerProfile.CaptureSaveData().AvailableEducationOption)
+                == "Depravity_1,Sentouin_1,Shame_1", "Legacy options failed to migrate without losing other profile fields.");
+            Check(File.ReadAllText(slot) == legacyJson, "Loading rewrote the source save.");
+            Check(SaveLoad.Save(0) && SaveLoad.Load(0), SaveLoad.LastError);
+            Check(string.Join(",", PlayerProfile.CaptureSaveData().AvailableEducationOption) == "Depravity_1,Sentouin_1,Shame_1",
+                "Migrated education options did not round-trip.");
+        }
 
         foreach (string field in new[] { "", "\"AvailableEducationOption\":null", "\"AvailableEducationOption\":[]" })
         {
@@ -337,10 +363,10 @@ public static class SaveLoadVerification
 
     private static string Snapshot() => JsonConvert.SerializeObject(PlayerProfile.CaptureSaveData());
 
-    private static void CheckCharacterStats(int monstrificationProgress, int mental, int physical, int sexual, int technical, string message)
+    private static void CheckCharacterStats(int monstrificationProgress, int mental, int physical, int sexual, string message)
     {
         Check(PlayerProfile.MonstrificationProgress == monstrificationProgress && PlayerProfile.Mental == mental
-            && PlayerProfile.Physical == physical && PlayerProfile.Sexual == sexual && PlayerProfile.Technical == technical, message);
+            && PlayerProfile.Physical == physical && PlayerProfile.Sexual == sexual, message);
     }
 
     private static void CheckAvailableBodies(System.Collections.Generic.List<int> expected, string message)

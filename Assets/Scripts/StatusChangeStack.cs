@@ -8,10 +8,16 @@ public sealed class StatusChangeStack : MonoBehaviour
 {
     [SerializeField] private RectTransform template;
 
-    private readonly Queue<(string labelId, long delta)> pending = new Queue<(string labelId, long delta)>();
+    [Header("Education timing")]
+    [SerializeField, Min(0f)] private float educationFirstNoticeDelay = 0.5f;
+    [SerializeField, Min(0f)] private float educationNoticeInterval = 0.25f;
+
+    private readonly Queue<(string labelId, long delta, double? educationReadyTime)> pending =
+        new Queue<(string labelId, long delta, double? educationReadyTime)>();
     private readonly List<StatusChangeUI> visible = new List<StatusChangeUI>();
     private RectTransform canvas;
     private MainMenuManager mainMenu;
+    private double nextEducationNoticeTime;
 
     private void Awake()
     {
@@ -29,6 +35,7 @@ public sealed class StatusChangeStack : MonoBehaviour
     {
         PlayerProfile.CharacterStatChanged -= Enqueue;
         pending.Clear();
+        nextEducationNoticeTime = 0;
         foreach (StatusChangeUI notice in visible)
         {
             if (notice != null)
@@ -39,8 +46,13 @@ public sealed class StatusChangeStack : MonoBehaviour
 
     private void Enqueue(string labelId, long delta)
     {
-        if (canvas != null)
-            pending.Enqueue((labelId, delta));
+        if (canvas == null)
+            return;
+
+        double? educationReadyTime = null;
+        if (mainMenu != null && mainMenu.IsApplyingEducationEffects)
+            educationReadyTime = Time.unscaledTimeAsDouble + educationFirstNoticeDelay;
+        pending.Enqueue((labelId, delta, educationReadyTime));
     }
 
     private void LateUpdate()
@@ -61,9 +73,14 @@ public sealed class StatusChangeStack : MonoBehaviour
             halfHeight - rowHeight * (1f - template.pivot.y));
         int slots = 1 + Mathf.FloorToInt((topRowY - bottomRowY) / rowHeight);
 
+        double now = Time.unscaledTimeAsDouble;
         while (pending.Count > 0 && visible.Count < slots)
         {
-            (string labelId, long delta) = pending.Dequeue();
+            (string labelId, long delta, double? educationReadyTime) = pending.Peek();
+            if (educationReadyTime is double readyTime && (now < readyTime || now < nextEducationNoticeTime))
+                break;
+
+            pending.Dequeue();
             RectTransform rect = Instantiate(template, canvas, false);
             rect.anchorMin = rect.anchorMax = new Vector2(1f, 0.5f);
             rect.anchoredPosition = new Vector2(rect.rect.width * rect.pivot.x, topRowY);
@@ -73,6 +90,8 @@ public sealed class StatusChangeStack : MonoBehaviour
             float dockX = -rect.rect.width * (1f - rect.pivot.x);
             notice.Init(LocalizationManager.Localize(labelId), delta.ToString("+0;-0;0", CultureInfo.InvariantCulture), dockX);
             visible.Insert(0, notice);
+            if (educationReadyTime.HasValue)
+                nextEducationNoticeTime = now + educationNoticeInterval;
         }
 
         for (int row = 0; row < visible.Count; row++)

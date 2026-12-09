@@ -14,10 +14,22 @@ public class SceneTransitionManager : SingletonMonoBehaviour<SceneTransitionMana
     private CanvasGroup fadeCanvasGroup;
     private Canvas fadeCanvas;
     private bool isTransitioning;
+    private bool isRevealingScene;
     private readonly HashSet<Behaviour> disabledInput = new HashSet<Behaviour>();
 
     /// <summary>Also use this guard in custom scripts that poll raw mouse/touch input.</summary>
     public static bool IsTransitioning => IsAlive() && Instance.isTransitioning;
+
+    /// <summary>Fraction of the active scene revealed by the fade overlay. Returns 1 when idle.</summary>
+    public static float SceneRevealProgress
+    {
+        get
+        {
+            if (!IsTransitioning)
+                return 1f;
+            return Instance.isRevealingScene ? 1f - Instance.fadeCanvasGroup.alpha : 0f;
+        }
+    }
 
     /// <summary>Returns true if accepted, not when finished. Call on Unity's main thread.</summary>
     public static bool Load(string sceneName, float fadeTime = DefaultFadeTime)
@@ -99,6 +111,7 @@ public class SceneTransitionManager : SingletonMonoBehaviour<SceneTransitionMana
             }
 
             // On a synchronous load error, reveal the original scene and restore its input.
+            isRevealingScene = true;
             yield return Fade(0f, fadeTime);
             yield return null;
         }
@@ -180,6 +193,7 @@ public class SceneTransitionManager : SingletonMonoBehaviour<SceneTransitionMana
             if (component != null)
                 component.enabled = true;
         disabledInput.Clear();
+        isRevealingScene = false;
         isTransitioning = false;
     }
 

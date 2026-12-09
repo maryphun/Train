@@ -6,10 +6,12 @@ public class SaveLoadPanel : MonoBehaviour
     [Header("References")]
     [SerializeField] private CanvasGroup canvasGrp;
     [SerializeField] private SaveSlot[] saveSlots;
+    [SerializeField] private SaveSlot autoSaveSlot;
     [SerializeField] private bool isSavePanel; // false means this is load panel.
 
     public void DisplayUI(bool display)
     {
+        MenuAudio.PlayPanelChange(canvasGrp, display, MenuAudio.SaveLoad);
         canvasGrp.DOKill();
         canvasGrp.interactable = display;
         canvasGrp.blocksRaycasts = display;
@@ -27,5 +29,8 @@ public class SaveLoadPanel : MonoBehaviour
         {
             saveSlots[i].Init(i, isSavePanel);
         }
+
+        if (autoSaveSlot != null)
+            autoSaveSlot.Init(SaveLoad.AutoSaveSlotID, false);
     }
 }

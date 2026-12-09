@@ -6,8 +6,17 @@ public class OutdoorMapPanel : MonoBehaviour
     [Header("References")]
     [SerializeField] private CanvasGroup canvasGrp;
 
+    public void TravelToScene(string sceneName)
+    {
+        if (!SceneTransitionManager.IsTransitioning)
+            MenuAudio.Play(SceneTransitionManager.Load(sceneName) ? MenuAudio.Click : MenuAudio.Error);
+    }
+
+    public void OpenMassageRoom() => TravelToScene("Massage");
+
     public void DisplayUI(bool display)
     {
+        MenuAudio.PlayPanelChange(canvasGrp, display);
         canvasGrp.DOKill();
         canvasGrp.interactable = display;
         canvasGrp.blocksRaycasts = display;

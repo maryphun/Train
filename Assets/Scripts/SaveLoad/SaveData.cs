@@ -31,11 +31,12 @@ public sealed class PlayerProfileSaveData
     public int Mental;
     public int Physical;
     public int Sexual;
-    public int Technical;
     public string TokaBodySpriteName;
     [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
     public List<int> TokaAvailableBody = PlayerProfile.CreateDefaultAvailableBodies();
     [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
     public List<string> AvailableEducationOption = PlayerProfile.CreateDefaultAvailableEducateOptionNames();
+    [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
+    public List<string> UnlockedMassageOptionIds = new List<string>();
     public List<AvailableBattlerRecord> AvailableBattlerData = new List<AvailableBattlerRecord>();
 }

@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "EducateOptionData", menuName = "Scriptable Objects/EducateOptionData")]
@@ -17,6 +16,41 @@ public class EducateOptionData : ScriptableObject
 
     public string dialogueID;
 
-    [Tooltip("Time slots when this option is available.")]
-    public List<Clock> availableDayTime = new List<Clock>();
+    [Header("Profile changes per use")]
+    [Tooltip("Positive values add, negative values subtract, and zero leaves the value alone.")]
+    public ProfileChanges effects;
+
+    [System.Serializable]
+    public struct ProfileChanges
+    {
+        [Header("Character stats")]
+        public int monstrificationProgress;
+        public int mental;
+        public int physical;
+        public int sexual;
+
+        [Header("Resources")]
+        public int money;
+        public int battlePoints;
+        public int researchPoints;
+
+        internal bool HasChanges => monstrificationProgress != 0 || mental != 0 || physical != 0
+            || sexual != 0 || money != 0 || battlePoints != 0 || researchPoints != 0;
+
+        internal void Apply()
+        {
+            var changes = new CharacterStatChanges
+            {
+                monstrificationProgress = monstrificationProgress,
+                mental = mental,
+                physical = physical,
+                sexual = sexual
+            };
+            changes.Apply();
+
+            PlayerProfile.BattlePoint = CharacterStatChanges.AddDelta(PlayerProfile.BattlePoint, battlePoints);
+            PlayerProfile.Money = CharacterStatChanges.AddDelta(PlayerProfile.Money, money);
+            PlayerProfile.ResearchPoint = CharacterStatChanges.AddDelta(PlayerProfile.ResearchPoint, researchPoints);
+        }
+    }
 }

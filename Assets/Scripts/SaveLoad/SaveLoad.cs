@@ -10,6 +10,8 @@ using UnityEngine;
 /// <summary>Synchronous JSON saves. Call from Unity's main thread; no GameObject is needed.</summary>
 public static class SaveLoad
 {
+    public const int AutoSaveSlotID = 4;
+
     private static string saveDirectoryOverride;
     private static readonly JsonSerializerSettings JsonSettings = new JsonSerializerSettings
     {
@@ -43,7 +45,7 @@ public static class SaveLoad
     /// <summary>perform an autosave.</summary>
     public static bool AutoSave()
     {
-        return Save(4);
+        return Save(AutoSaveSlotID);
     }
 
     /// <summary>Writes the profile to the slot. An overwritten slot is retained as .json.bak.</summary>

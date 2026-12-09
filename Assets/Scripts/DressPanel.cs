@@ -49,8 +49,15 @@ public class DressPanel : MonoBehaviour
 
     public void DisplayUI(bool display)
     {
+        SetPanelVisible(display, playSound: true);
+    }
+
+    private void SetPanelVisible(bool display, bool playSound)
+    {
         if (canvasGroup == null)
             return;
+        if (playSound)
+            MenuAudio.PlayPanelChange(canvasGroup, display);
         isOpen = display;
         if (display)
             Init();
@@ -94,7 +101,8 @@ public class DressPanel : MonoBehaviour
             return;
         }
         PlayerProfile.TokaCurrentBody = selectedModal.DressSprite;
-        DisplayUI(false);
+        MenuAudio.Play(MenuAudio.Apply);
+        SetPanelVisible(false, playSound: false);
     }
 
     void DiscoverModals()
@@ -120,6 +128,7 @@ public class DressPanel : MonoBehaviour
     {
         if (!isOpen || modal == null || !modals.Contains(modal) || !IsAvailable(modal))
             return;
+        MenuAudio.Play(MenuAudio.Click);
         selectedModal = modal;
         RefreshSelection();
     }

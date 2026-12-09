@@ -38,6 +38,7 @@ public class EducatePanel : MonoBehaviour
 
     const float FadeDuration = 0.5f;
     const int RequiredActionCount = 4;
+    const int CategoryOptionCount = 3;
     CanvasGroup canvasGroup;
     EducationCategoryButton currentSelectedCategory;
     readonly List<EducateOptionData> queuedActions = new List<EducateOptionData>(RequiredActionCount);
@@ -51,6 +52,7 @@ public class EducatePanel : MonoBehaviour
     Tween panelFade;
     bool isOpen;
     bool isExecuting;
+    internal bool IsApplyingActionEffects { get; private set; }
     public bool IsBusy => isOpen || isExecuting || IsTutorialRunning;
     bool IsTutorialRunning => (educateTutorial != null && educateTutorial.IsRunning)
         || (goingOutTutorial != null && goingOutTutorial.IsRunning);
@@ -84,15 +86,16 @@ public class EducatePanel : MonoBehaviour
     public void DisplayUI(bool display, bool displayTutorial = false)
     {
         if (isExecuting || (display && IsTutorialRunning)) return;
+        MenuAudio.PlayPanelChange(canvasGroup, display);
         if (!display && educateTutorial != null) educateTutorial.gameObject.SetActive(false);
         isOpen = display;
         StopOpeningAnimation();
         queuedActions.Clear();
         queuedActionLabels.Clear();
         RefreshActionSlots();
-        CloseCategory();
+        HideCategory();
         HideCG();
-        OnPressBackOnNotEnoughEnergyBtn();
+        HideNotEnoughEnergy();
         if (display) Init();
 
         canvasGroup.DOKill();
@@ -154,47 +157,62 @@ public class EducatePanel : MonoBehaviour
     public void ButtonPressed(EducationCategoryButton data)
     {
         if (!isOpen || isExecuting || IsTutorialRunning || data == null) return;
-        OpenCategory(LocalizationManager.Localize(data.categoryNameID));
 
         currentSelectedCategory = data;
-        if (PlayerProfile.HasAvailableEducateOption(data.education[0]))
+        int availableCount = 0;
+        int onlyAvailableIndex = -1;
+        for (int index = 0; index < CategoryOptionCount; index++)
         {
-            educateBtn1.interactable = true;
-            educateBtn1_Label.text = LocalizationManager.Localize(data.education[0].nameID);
-        }
-        else
-        {
-            educateBtn1.interactable = false;
-            educateBtn1_Label.text = LocalizationManager.Localize("Educate.Unknown");
+            EducateOptionData option = data.education != null && index < data.education.Length
+                ? data.education[index]
+                : null;
+            Button button = GetOptionButton(index);
+            TMP_Text label = GetOptionLabel(index);
+            // Higher tiers are disabled in the current education rules.
+            bool available = button != null && index == 0 && PlayerProfile.HasAvailableEducateOption(option);
+            if (button != null)
+                button.interactable = available;
+            if (label != null)
+                label.text = LocalizationManager.Localize(available ? option.nameID : "Educate.Unknown");
+
+            if (available)
+            {
+                availableCount++;
+                onlyAvailableIndex = index;
+            }
         }
 
-        if (false/*PlayerProfile.HasAvailableEducateOption(data.education[1])*/)
+        if (availableCount == 1)
         {
-            educateBtn2.interactable = true;
-            educateBtn2_Label.text = LocalizationManager.Localize(data.education[1].nameID);
-        }
-        else
-        {
-            educateBtn2.interactable = false;
-            educateBtn2_Label.text = LocalizationManager.Localize("Educate.Unknown");
+            OnPressEducationOptionButton(onlyAvailableIndex);
+            HideCategory();
+            return;
         }
 
-        if (false/*PlayerProfile.HasAvailableEducateOption(data.education[2]) */)
-        {
-            educateBtn3.interactable = true;
-            educateBtn3_Label.text = LocalizationManager.Localize(data.education[2].nameID);
-        }
-        else
-        {
-            educateBtn3.interactable = false;
-            educateBtn3_Label.text = LocalizationManager.Localize("Educate.Unknown");
-        }
+        OpenCategory(LocalizationManager.Localize(data.categoryNameID));
     }
+
+    private Button GetOptionButton(int index) => index switch
+    {
+        0 => educateBtn1,
+        1 => educateBtn2,
+        2 => educateBtn3,
+        _ => null
+    };
+
+    private TMP_Text GetOptionLabel(int index) => index switch
+    {
+        0 => educateBtn1_Label,
+        1 => educateBtn2_Label,
+        2 => educateBtn3_Label,
+        _ => null
+    };
 
     public void OpenCategory(string name)
     {
         if (!isOpen || isExecuting || IsTutorialRunning) return;
         categoryNameLabel.text = name;
+        MenuAudio.PlayPanelChange(categoryPanel, true);
         categoryPanel.DOKill();
         categoryPanel.interactable = true;
         categoryPanel.blocksRaycasts = true;
@@ -202,6 +220,12 @@ public class EducatePanel : MonoBehaviour
     }
 
     public void CloseCategory()
+    {
+        MenuAudio.PlayPanelChange(categoryPanel, false);
+        HideCategory();
+    }
+
+    private void HideCategory()
     {
         currentSelectedCategory = null;
 
@@ -213,24 +237,36 @@ public class EducatePanel : MonoBehaviour
 
     public void OnPressEducationOptionButton(int index)
     {
-        if (!isOpen || isExecuting || IsTutorialRunning || queuedActions.Count >= RequiredActionCount
+        if (!isOpen || isExecuting || IsTutorialRunning
             || currentSelectedCategory == null || currentSelectedCategory.education == null
             || index < 0 || index >= currentSelectedCategory.education.Length)
             return;
 
-        Button optionButton = index == 0 ? educateBtn1 : index == 1 ? educateBtn2 : index == 2 ? educateBtn3 : null;
+        Button optionButton = GetOptionButton(index);
         EducateOptionData option = currentSelectedCategory.education[index];
         if (optionButton == null || !optionButton.interactable || option == null
             || !PlayerProfile.HasAvailableEducateOption(option))
             return;
+        if (queuedActions.Count >= RequiredActionCount)
+        {
+            MenuAudio.Play(MenuAudio.Error);
+            return;
+        }
 
         queuedActions.Add(option);
-        TMP_Text optionLabel = index == 0 ? educateBtn1_Label : index == 1 ? educateBtn2_Label : educateBtn3_Label;
+        TMP_Text optionLabel = GetOptionLabel(index);
         queuedActionLabels.Add(optionLabel != null ? optionLabel.text : LocalizationManager.Localize(option.nameID));
+        MenuAudio.Play(MenuAudio.Click);
         RefreshActionSlots();
     }
 
     public void OnPressBackOnNotEnoughEnergyBtn()
+    {
+        MenuAudio.PlayPanelChange(notEnoughEnergy, false);
+        HideNotEnoughEnergy();
+    }
+
+    private void HideNotEnoughEnergy()
     {
         notEnoughEnergy.DOKill();
         notEnoughEnergy.interactable = false;
@@ -278,7 +314,8 @@ public class EducatePanel : MonoBehaviour
 
         CGDisplayer_Dialog.text = string.Empty;
         CGDisplayer_Dialog.DOKill();
-        CGDisplayer_Dialog.DOText("<indent=1em><line-indent=-1em>" + LocalizationManager.Localize(data.dialogueID), textDisplayTime).SetEase(Ease.Linear);
+        if (!string.IsNullOrWhiteSpace(data.dialogueID))
+            CGDisplayer_Dialog.DOText("<indent=1em><line-indent=-1em>" + LocalizationManager.Localize(data.dialogueID), textDisplayTime).SetEase(Ease.Linear);
 
         yield return new WaitForSeconds(CGDisplayTime);
 
@@ -295,6 +332,7 @@ public class EducatePanel : MonoBehaviour
         if (!isOpen || isExecuting || IsTutorialRunning || index < 0 || index >= queuedActions.Count) return;
         queuedActions.RemoveAt(index);
         queuedActionLabels.RemoveAt(index);
+        MenuAudio.Play(MenuAudio.Click);
         RefreshActionSlots();
     }
 
@@ -303,21 +341,25 @@ public class EducatePanel : MonoBehaviour
         if (!isOpen || isExecuting || IsTutorialRunning || queuedActions.Count != RequiredActionCount) return;
         if (CGDisplayer == null || CGDisplayer_CG == null || CGDisplayer_Dialog == null)
         {
+            MenuAudio.Play(MenuAudio.Error);
             Debug.LogWarning("Assign the CG Displayer, image and dialog before executing education actions.", this);
             return;
         }
 
         EducateOptionData[] actions = queuedActions.ToArray();
         int[] costs = new int[RequiredActionCount];
+        var effects = new EducateOptionData.ProfileChanges[RequiredActionCount];
         long totalCost = 0;
         for (int i = 0; i < actions.Length; i++)
         {
             if (actions[i] == null || actions[i].energyCost < 0 || !PlayerProfile.HasAvailableEducateOption(actions[i]))
             {
+                MenuAudio.Play(MenuAudio.Error);
                 Debug.LogWarning("The education queue contains an invalid or unavailable option. Re-select its slot.", this);
                 return;
             }
             costs[i] = actions[i].energyCost;
+            effects[i] = actions[i].effects;
             totalCost += costs[i];
         }
         if (totalCost > PlayerProfile.Energy)
@@ -327,15 +369,16 @@ public class EducatePanel : MonoBehaviour
         }
 
         isExecuting = true;
+        MenuAudio.Play(MenuAudio.Apply);
         StopOpeningAnimation();
-        CloseCategory();
-        OnPressBackOnNotEnoughEnergyBtn();
+        HideCategory();
+        HideNotEnoughEnergy();
         canvasGroup.interactable = false;
         RefreshActionSlots();
-        executionRoutine = StartCoroutine(ExecuteActions(actions, costs));
+        executionRoutine = StartCoroutine(ExecuteActions(actions, costs, effects));
     }
 
-    IEnumerator ExecuteActions(EducateOptionData[] actions, int[] costs)
+    IEnumerator ExecuteActions(EducateOptionData[] actions, int[] costs, EducateOptionData.ProfileChanges[] effects)
     {
         for (int i = 0; i < actions.Length; i++)
         {
@@ -352,7 +395,23 @@ public class EducatePanel : MonoBehaviour
                 ShowNotEnoughEnergy();
                 yield break;
             }
+            if (effects[i].HasChanges)
+            {
+                IsApplyingActionEffects = true;
+                try
+                {
+                    effects[i].Apply();
+                }
+                finally
+                {
+                    IsApplyingActionEffects = false;
+                }
+            }
+
             PlayerProfile.Energy -= costs[i];
+            // The normal energy-change autosave won't run for a zero-cost action.
+            if (costs[i] == 0 && effects[i].HasChanges)
+                SaveLoad.AutoSave();
             yield return DisplayCGAnimate(actions[i]);
         }
 
@@ -379,6 +438,7 @@ public class EducatePanel : MonoBehaviour
 
     void ShowNotEnoughEnergy()
     {
+        MenuAudio.Play(MenuAudio.Error);
         notEnoughEnergy.DOKill();
         notEnoughEnergy.interactable = true;
         notEnoughEnergy.blocksRaycasts = true;

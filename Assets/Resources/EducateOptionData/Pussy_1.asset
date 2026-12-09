@@ -12,10 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ef92b0100554285afdec5cc51b6a8e7, type: 3}
   m_Name: Pussy_1
   m_EditorClassIdentifier: Assembly-CSharp::EducateOptionData
-  energyCost: 1
+  energyCost: 0
   icon: {fileID: 21300000, guid: b673231612b64cb18a6a92178484761e, type: 3}
   image: {fileID: -6446928407192650770, guid: 6c6ef5edc0e5cde40a5697b91c0c56f0, type: 3}
   nameID: Educate.Pussy_Name_1
   descriptionID: Educate.Pussy_Description_1
   dialogueID: Educate.Pussy_Dialog_1
-  availableDayTime: 00000000010000000200000003000000
+  effects:
+    monstrificationProgress: 1
+    mental: 0
+    physical: 3
+    sexual: 3
+    money: 0
+    battlePoints: 0
+    researchPoints: 0

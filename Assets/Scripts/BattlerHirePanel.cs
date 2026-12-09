@@ -56,6 +56,7 @@ public class BattlerHirePanel : MonoBehaviour
         if (display)
             RebuildModals();
 
+        MenuAudio.PlayPanelChange(canvasGroup, display);
         canvasGroup.DOKill();
         canvasGroup.interactable = display;
         canvasGroup.blocksRaycasts = display;
